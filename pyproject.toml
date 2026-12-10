@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rockshiny-studio"
+version = "0.5.0"
+description = "RockShiny Studio: songs taken apart into stems (Demucs) and instruments you can play, a library of modelled instruments, riffs, and a place to make songs of them."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "RockShiny authors" }]
+requires-python = ">=3.9"
+dependencies = [
+  "numpy>=1.20",
+]
+
+[project.optional-dependencies]
+demucs = ["torch>=2.1", "einops", "julius>=0.2.3", "pyyaml", "tqdm"]   # stems with Demucs (weights in models/demucs/)
+shiny = ["shiny>=1.0"]                                                 # the Studio as a Shiny module / app (app.py)
+fast = ["scipy"]                                                       # faster median filters
+test = ["playwright"]
+
+[project.scripts]
+rockshiny-studio = "rockshiny_studio.cli:main"
+
+[tool.setuptools]
+packages = ["rockshiny_studio", "rockshiny_studio.shiny"]

@@ -1,0 +1,23 @@
+/* ===========================================================================
+   RockShiny Studio in a Shiny page (rockshiny_studio/shiny): the frame around the Studio --
+   brand, sidebar, accordion, hints -- in RockShiny's look.
+   =========================================================================== */
+.navbar, .bslib-page-title { background: rgba(11,13,19,.6) !important; border-bottom: 1px solid rgba(255,255,255,.06) !important; box-shadow: none !important; }
+.rss-app-brand { display: flex; align-items: center; gap: 10px; }
+.rss-app-logo { width: 28px; height: 28px; filter: drop-shadow(0 2px 6px rgba(245,165,36,.35)); }
+.rss-app-name { font-weight: 800; letter-spacing: -0.02em; font-size: 1.15rem; }
+.rss-app-sub { font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: rgba(232,234,241,.45); margin-top: 3px; }
+.bslib-sidebar-layout > .sidebar { background: rgba(16,19,27,.85) !important; border-right: 1px solid rgba(255,255,255,.06) !important; }
+.bslib-sidebar-layout > .main { background: transparent; }
+.rss-app-accordion { --bs-accordion-border-color: rgba(255,255,255,.06); --bs-accordion-btn-padding-y: .65rem; }
+.rss-app-accordion .accordion-button { font-weight: 700; font-size: .84rem; gap: .5rem; }
+.rss-app-accordion .accordion-button:not(.collapsed) { color: #f5a524; background: rgba(245,165,36,.05); box-shadow: none; }
+.rss-app-accordion .accordion-body { padding-top: .4rem; }
+.rss-app-hint { font-size: .76rem; line-height: 1.45; color: rgba(232,234,241,.5); margin: -.35rem 0 .75rem; }
+.rss-app-hint:empty { display: none; }
+.rss-app-keys { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: .74rem; color: rgba(232,234,241,.5); padding: .4rem .2rem; }
+.rss-app-keys span { display: inline-flex; gap: 4px; align-items: center; }
+.rss-app-keys kbd { font-size: .7rem; padding: 1px 5px; border-radius: 4px; background: rgba(255,255,255,.08); color: #e8eaf1; }
+.rss-app-stage { border: 0; background: transparent; box-shadow: none; min-height: 520px; }
+.rss-app-stage > .card-body { overflow: hidden; }
+body { background: radial-gradient(ellipse at 70% -10%, #1a2035 0%, #0b0d13 55%) fixed #0b0d13; }

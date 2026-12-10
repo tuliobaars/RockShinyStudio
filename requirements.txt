@@ -1,0 +1,12 @@
+# RockShiny Studio. Outside Python: FFmpeg (ffmpeg + ffprobe) -- songs as MP3 / M4A / FLAC / Ogg.
+numpy>=1.20
+# stems with Demucs (put its weights in models/demucs/: see README); without these, the numpy engine
+torch>=2.1
+einops
+julius>=0.2.3
+pyyaml
+tqdm
+# the Studio as a Shiny app (shiny run app.py) or a page of RockShiny
+shiny>=1.0
+# optional: faster
+scipy

@@ -1,0 +1,4081 @@
+{
+ "format": "rockshiny-library/2",
+ "name": "RockShiny Studio",
+ "presets": [
+  {
+   "id": "grand-piano",
+   "name": "Grand Piano",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "acoustic",
+    "classic"
+   ],
+   "song": null,
+   "zones": 36,
+   "kit": false
+  },
+  {
+   "id": "bright-piano",
+   "name": "Bright Piano",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "acoustic",
+    "pop"
+   ],
+   "song": null,
+   "zones": 30,
+   "kit": false
+  },
+  {
+   "id": "upright-piano",
+   "name": "Upright Piano",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "acoustic",
+    "home"
+   ],
+   "song": null,
+   "zones": 36,
+   "kit": false
+  },
+  {
+   "id": "ballad-piano",
+   "name": "Ballad Piano",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "acoustic",
+    "soft"
+   ],
+   "song": null,
+   "zones": 36,
+   "kit": false
+  },
+  {
+   "id": "stage-piano",
+   "name": "Stage Piano",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "pop",
+    "live"
+   ],
+   "song": null,
+   "zones": 30,
+   "kit": false
+  },
+  {
+   "id": "honky-tonk",
+   "name": "Honky-Tonk Piano",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "saloon",
+    "ragtime"
+   ],
+   "song": null,
+   "zones": 26,
+   "kit": false
+  },
+  {
+   "id": "felt-piano",
+   "name": "Felt Piano",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "soft",
+    "intimate",
+    "lo-fi"
+   ],
+   "song": null,
+   "zones": 32,
+   "kit": false
+  },
+  {
+   "id": "electric-grand",
+   "name": "Electric Grand",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "80s",
+    "stage"
+   ],
+   "song": null,
+   "zones": 24,
+   "kit": false
+  },
+  {
+   "id": "toy-piano",
+   "name": "Toy Piano",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "toy",
+    "music box"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "electric-piano",
+   "name": "Electric Piano",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "electric",
+    "soul"
+   ],
+   "song": null,
+   "zones": 14,
+   "kit": false
+  },
+  {
+   "id": "suitcase-ep",
+   "name": "Suitcase EP",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "electric",
+    "soul",
+    "tremolo"
+   ],
+   "song": null,
+   "zones": 28,
+   "kit": false
+  },
+  {
+   "id": "wurli",
+   "name": "Reed EP",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "electric",
+    "soul",
+    "pop"
+   ],
+   "song": null,
+   "zones": 20,
+   "kit": false
+  },
+  {
+   "id": "fm-epiano",
+   "name": "FM Electric Piano",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "80s",
+    "FM",
+    "ballad"
+   ],
+   "song": null,
+   "zones": 24,
+   "kit": false
+  },
+  {
+   "id": "lofi-keys",
+   "name": "Lo-Fi Keys",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "lo-fi",
+    "chill"
+   ],
+   "song": null,
+   "zones": 28,
+   "kit": false
+  },
+  {
+   "id": "clavinet",
+   "name": "Clavinet",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "funk"
+   ],
+   "song": null,
+   "zones": 9,
+   "kit": false
+  },
+  {
+   "id": "harpsichord",
+   "name": "Harpsichord",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "baroque"
+   ],
+   "song": null,
+   "zones": 13,
+   "kit": false
+  },
+  {
+   "id": "jazz-organ",
+   "name": "Jazz Organ",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "tonewheel",
+    "drawbars 888000000"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "rock-organ",
+   "name": "Rock Organ",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "tonewheel",
+    "overdrive"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "gospel-organ",
+   "name": "Gospel Organ",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "tonewheel",
+    "drawbars 888800008"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "full-organ",
+   "name": "Full Drawbar Organ",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "tonewheel",
+    "drawbars 888888888",
+    "rock"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "combo-organ",
+   "name": "Combo Organ",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "60s",
+    "garage"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "church-organ",
+   "name": "Church Organ",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "pipe organ"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "pipe-flutes",
+   "name": "Pipe Organ Flutes",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "pipe organ"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "harmonium",
+   "name": "Harmonium",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "reed organ",
+    "folk"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "accordion",
+   "name": "Accordion",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "musette",
+    "folk"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "melodica",
+   "name": "Melodica",
+   "family": "Keyboards",
+   "category": "Lead",
+   "tags": [
+    "reed",
+    "dub"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "bandoneon",
+   "name": "Bandoneon",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "tango"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "wah-clavinet",
+   "name": "Wah Clavinet",
+   "family": "Keyboards",
+   "category": "Keys",
+   "tags": [
+    "funk",
+    "wah"
+   ],
+   "song": null,
+   "zones": 9,
+   "kit": false
+  },
+  {
+   "id": "vibraphone",
+   "name": "Vibraphone",
+   "family": "Mallets",
+   "category": "Keys",
+   "tags": [
+    "jazz"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "marimba",
+   "name": "Marimba",
+   "family": "Mallets",
+   "category": "Keys",
+   "tags": [
+    "wooden"
+   ],
+   "song": null,
+   "zones": 9,
+   "kit": false
+  },
+  {
+   "id": "glockenspiel",
+   "name": "Glockenspiel",
+   "family": "Mallets",
+   "category": "Keys",
+   "tags": [
+    "bells"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "celesta",
+   "name": "Celesta",
+   "family": "Mallets",
+   "category": "Keys",
+   "tags": [
+    "bells",
+    "music box"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "xylophone",
+   "name": "Xylophone",
+   "family": "Mallets",
+   "category": "Keys",
+   "tags": [
+    "wooden",
+    "orchestral"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "tubular-bells",
+   "name": "Tubular Bells",
+   "family": "Mallets",
+   "category": "Keys",
+   "tags": [
+    "orchestral",
+    "chimes"
+   ],
+   "song": null,
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "kalimba",
+   "name": "Kalimba",
+   "family": "Mallets",
+   "category": "Keys",
+   "tags": [
+    "african",
+    "thumb piano"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "music-box",
+   "name": "Music Box",
+   "family": "Mallets",
+   "category": "Keys",
+   "tags": [
+    "toy",
+    "lullaby"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "handpan",
+   "name": "Handpan",
+   "family": "Mallets",
+   "category": "Keys",
+   "tags": [
+    "ambient",
+    "steel"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "crotales",
+   "name": "Crotales",
+   "family": "Mallets",
+   "category": "Keys",
+   "tags": [
+    "orchestral",
+    "bells"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "dreamy-vibes",
+   "name": "Dreamy Vibes",
+   "family": "Mallets",
+   "category": "Keys",
+   "tags": [
+    "ambient",
+    "jazz"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "handbells",
+   "name": "Handbells",
+   "family": "Mallets",
+   "category": "Keys",
+   "tags": [
+    "bells",
+    "christmas"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "steel-guitar",
+   "name": "Steel-String Acoustic",
+   "family": "Guitars",
+   "category": "Pluck",
+   "tags": [
+    "acoustic",
+    "folk"
+   ],
+   "song": null,
+   "zones": 9,
+   "kit": false
+  },
+  {
+   "id": "nylon-guitar",
+   "name": "Nylon-String Classical",
+   "family": "Guitars",
+   "category": "Pluck",
+   "tags": [
+    "classical",
+    "bossa"
+   ],
+   "song": null,
+   "zones": 9,
+   "kit": false
+  },
+  {
+   "id": "clean-guitar",
+   "name": "Clean Electric",
+   "family": "Guitars",
+   "category": "Pluck",
+   "tags": [
+    "electric",
+    "funk"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "crunch-guitar",
+   "name": "Crunch Guitar",
+   "family": "Guitars",
+   "category": "Lead",
+   "tags": [
+    "electric",
+    "rock",
+    "overdrive"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "distortion-guitar",
+   "name": "Distortion Guitar",
+   "family": "Guitars",
+   "category": "Lead",
+   "tags": [
+    "electric",
+    "metal",
+    "distortion"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "twelve-string",
+   "name": "12-String Acoustic",
+   "family": "Guitars",
+   "category": "Pluck",
+   "tags": [
+    "acoustic",
+    "folk"
+   ],
+   "song": null,
+   "zones": 9,
+   "kit": false
+  },
+  {
+   "id": "jazz-guitar",
+   "name": "Jazz Guitar",
+   "family": "Guitars",
+   "category": "Pluck",
+   "tags": [
+    "jazz",
+    "archtop"
+   ],
+   "song": null,
+   "zones": 9,
+   "kit": false
+  },
+  {
+   "id": "muted-guitar",
+   "name": "Muted Electric",
+   "family": "Guitars",
+   "category": "Pluck",
+   "tags": [
+    "palm mute",
+    "rock"
+   ],
+   "song": null,
+   "zones": 9,
+   "kit": false
+  },
+  {
+   "id": "funk-guitar",
+   "name": "Funk Guitar",
+   "family": "Guitars",
+   "category": "Pluck",
+   "tags": [
+    "funk",
+    "single coil"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "overdrive-lead",
+   "name": "Overdrive Lead",
+   "family": "Guitars",
+   "category": "Lead",
+   "tags": [
+    "rock",
+    "solo",
+    "overdrive"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "fuzz-guitar",
+   "name": "Fuzz Guitar",
+   "family": "Guitars",
+   "category": "Lead",
+   "tags": [
+    "60s",
+    "stoner",
+    "fuzz"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "banjo",
+   "name": "Banjo",
+   "family": "Guitars",
+   "category": "Pluck",
+   "tags": [
+    "bluegrass",
+    "folk"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "mandolin",
+   "name": "Mandolin",
+   "family": "Guitars",
+   "category": "Pluck",
+   "tags": [
+    "folk",
+    "bluegrass"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "ukulele",
+   "name": "Ukulele",
+   "family": "Guitars",
+   "category": "Pluck",
+   "tags": [
+    "hawaiian",
+    "pop"
+   ],
+   "song": null,
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "pedal-steel",
+   "name": "Pedal Steel",
+   "family": "Guitars",
+   "category": "Lead",
+   "tags": [
+    "country",
+    "slide"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "surf-guitar",
+   "name": "Surf Guitar",
+   "family": "Guitars",
+   "category": "Pluck",
+   "tags": [
+    "surf",
+    "60s"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "ambient-guitar",
+   "name": "Ambient Guitar",
+   "family": "Guitars",
+   "category": "Pad",
+   "tags": [
+    "ambient",
+    "post-rock"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "metal-guitar",
+   "name": "Metal Guitar",
+   "family": "Guitars",
+   "category": "Lead",
+   "tags": [
+    "metal",
+    "high gain"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "palm-muted-guitar",
+   "name": "Palm-Muted Chug",
+   "family": "Guitars",
+   "category": "Pluck",
+   "tags": [
+    "metal",
+    "palm mute"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "finger-bass",
+   "name": "Finger Bass",
+   "family": "Bass",
+   "category": "Bass",
+   "tags": [
+    "electric",
+    "funk",
+    "pop"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "pick-bass",
+   "name": "Pick Bass",
+   "family": "Bass",
+   "category": "Bass",
+   "tags": [
+    "electric",
+    "rock"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "upright-bass",
+   "name": "Upright Bass",
+   "family": "Bass",
+   "category": "Bass",
+   "tags": [
+    "acoustic",
+    "jazz"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "synth-bass",
+   "name": "Synth Bass",
+   "family": "Bass",
+   "category": "Bass",
+   "tags": [
+    "analogue",
+    "electronic"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "sub-bass",
+   "name": "Sub Bass",
+   "family": "Bass",
+   "category": "Bass",
+   "tags": [
+    "808",
+    "electronic"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "fretless-bass",
+   "name": "Fretless Bass",
+   "family": "Bass",
+   "category": "Bass",
+   "tags": [
+    "jazz",
+    "fusion"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "slap-bass",
+   "name": "Slap Bass",
+   "family": "Bass",
+   "category": "Bass",
+   "tags": [
+    "funk",
+    "slap"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "acid-bass",
+   "name": "Acid Bass",
+   "family": "Bass",
+   "category": "Bass",
+   "tags": [
+    "acid",
+    "303",
+    "techno"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "reese-bass",
+   "name": "Reese Bass",
+   "family": "Bass",
+   "category": "Bass",
+   "tags": [
+    "drum and bass",
+    "dark"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "808-bass",
+   "name": "808 Bass",
+   "family": "Bass",
+   "category": "Bass",
+   "tags": [
+    "808",
+    "trap",
+    "hip hop"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "moog-bass",
+   "name": "Analog Bass",
+   "family": "Bass",
+   "category": "Bass",
+   "tags": [
+    "analogue",
+    "funk",
+    "synthwave"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "fm-bass",
+   "name": "FM Bass",
+   "family": "Bass",
+   "category": "Bass",
+   "tags": [
+    "80s",
+    "FM"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "pluck-bass",
+   "name": "Pluck Synth Bass",
+   "family": "Bass",
+   "category": "Bass",
+   "tags": [
+    "house",
+    "electronic"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "growl-bass",
+   "name": "Growl Bass",
+   "family": "Bass",
+   "category": "Bass",
+   "tags": [
+    "dubstep",
+    "bass music"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "dub-bass",
+   "name": "Dub Bass",
+   "family": "Bass",
+   "category": "Bass",
+   "tags": [
+    "reggae",
+    "dub"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "muted-bass",
+   "name": "Muted Bass",
+   "family": "Bass",
+   "category": "Bass",
+   "tags": [
+    "motown",
+    "palm mute"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "string-ensemble",
+   "name": "String Ensemble",
+   "family": "Strings",
+   "category": "Pad",
+   "tags": [
+    "orchestral"
+   ],
+   "song": null,
+   "zones": 13,
+   "kit": false
+  },
+  {
+   "id": "slow-strings",
+   "name": "Slow Strings",
+   "family": "Strings",
+   "category": "Pad",
+   "tags": [
+    "orchestral",
+    "pad"
+   ],
+   "song": null,
+   "zones": 13,
+   "kit": false
+  },
+  {
+   "id": "solo-violin",
+   "name": "Solo Violin",
+   "family": "Strings",
+   "category": "Lead",
+   "tags": [
+    "orchestral",
+    "solo"
+   ],
+   "song": null,
+   "zones": 9,
+   "kit": false
+  },
+  {
+   "id": "solo-cello",
+   "name": "Solo Cello",
+   "family": "Strings",
+   "category": "Lead",
+   "tags": [
+    "orchestral",
+    "solo"
+   ],
+   "song": null,
+   "zones": 9,
+   "kit": false
+  },
+  {
+   "id": "pizzicato-strings",
+   "name": "Pizzicato Strings",
+   "family": "Strings",
+   "category": "Pluck",
+   "tags": [
+    "orchestral"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "viola",
+   "name": "Viola",
+   "family": "Strings",
+   "category": "Lead",
+   "tags": [
+    "orchestral",
+    "solo"
+   ],
+   "song": null,
+   "zones": 9,
+   "kit": false
+  },
+  {
+   "id": "contrabass",
+   "name": "Contrabass (Arco)",
+   "family": "Strings",
+   "category": "Bass",
+   "tags": [
+    "orchestral"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "chamber-strings",
+   "name": "Chamber Strings",
+   "family": "Strings",
+   "category": "Pad",
+   "tags": [
+    "orchestral",
+    "quartet"
+   ],
+   "song": null,
+   "zones": 13,
+   "kit": false
+  },
+  {
+   "id": "tremolo-strings",
+   "name": "Tremolo Strings",
+   "family": "Strings",
+   "category": "Pad",
+   "tags": [
+    "orchestral",
+    "tension"
+   ],
+   "song": null,
+   "zones": 13,
+   "kit": false
+  },
+  {
+   "id": "staccato-strings",
+   "name": "Staccato Strings",
+   "family": "Strings",
+   "category": "Pluck",
+   "tags": [
+    "orchestral",
+    "ostinato"
+   ],
+   "song": null,
+   "zones": 13,
+   "kit": false
+  },
+  {
+   "id": "harp",
+   "name": "Concert Harp",
+   "family": "Strings",
+   "category": "Pluck",
+   "tags": [
+    "orchestral",
+    "glissando"
+   ],
+   "song": null,
+   "zones": 16,
+   "kit": false
+  },
+  {
+   "id": "cinematic-strings",
+   "name": "Cinematic Strings",
+   "family": "Strings",
+   "category": "Pad",
+   "tags": [
+    "film",
+    "epic"
+   ],
+   "song": null,
+   "zones": 13,
+   "kit": false
+  },
+  {
+   "id": "dark-cello",
+   "name": "Dark Cello",
+   "family": "Strings",
+   "category": "Lead",
+   "tags": [
+    "film",
+    "solo"
+   ],
+   "song": null,
+   "zones": 9,
+   "kit": false
+  },
+  {
+   "id": "synth-strings",
+   "name": "Synth Strings",
+   "family": "Strings",
+   "category": "Pad",
+   "tags": [
+    "string machine",
+    "70s",
+    "disco"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "trumpet",
+   "name": "Trumpet",
+   "family": "Brass",
+   "category": "Lead",
+   "tags": [
+    "solo",
+    "jazz"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "trombone",
+   "name": "Trombone",
+   "family": "Brass",
+   "category": "Lead",
+   "tags": [
+    "solo"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "french-horn",
+   "name": "French Horn",
+   "family": "Brass",
+   "category": "Pad",
+   "tags": [
+    "orchestral"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "brass-section",
+   "name": "Brass Section",
+   "family": "Brass",
+   "category": "Lead",
+   "tags": [
+    "funk",
+    "soul"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "muted-trumpet",
+   "name": "Muted Trumpet",
+   "family": "Brass",
+   "category": "Lead",
+   "tags": [
+    "jazz",
+    "harmon mute"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "tuba",
+   "name": "Tuba",
+   "family": "Brass",
+   "category": "Bass",
+   "tags": [
+    "orchestral",
+    "brass band"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "flugelhorn",
+   "name": "Flugelhorn",
+   "family": "Brass",
+   "category": "Lead",
+   "tags": [
+    "jazz",
+    "mellow"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "trumpet-section",
+   "name": "Trumpet Section",
+   "family": "Brass",
+   "category": "Lead",
+   "tags": [
+    "big band",
+    "latin"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "synth-brass",
+   "name": "Synth Brass",
+   "family": "Brass",
+   "category": "Lead",
+   "tags": [
+    "80s",
+    "analogue"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "soft-horns",
+   "name": "Soft Horns",
+   "family": "Brass",
+   "category": "Pad",
+   "tags": [
+    "orchestral",
+    "film"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "flute",
+   "name": "Flute",
+   "family": "Woodwinds",
+   "category": "Lead",
+   "tags": [
+    "orchestral"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "clarinet",
+   "name": "Clarinet",
+   "family": "Woodwinds",
+   "category": "Lead",
+   "tags": [
+    "orchestral",
+    "jazz"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "alto-sax",
+   "name": "Alto Sax",
+   "family": "Woodwinds",
+   "category": "Lead",
+   "tags": [
+    "jazz",
+    "soul"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "oboe",
+   "name": "Oboe",
+   "family": "Woodwinds",
+   "category": "Lead",
+   "tags": [
+    "orchestral"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "tenor-sax",
+   "name": "Tenor Sax",
+   "family": "Woodwinds",
+   "category": "Lead",
+   "tags": [
+    "jazz",
+    "soul"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "baritone-sax",
+   "name": "Baritone Sax",
+   "family": "Woodwinds",
+   "category": "Bass",
+   "tags": [
+    "jazz",
+    "funk"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "soprano-sax",
+   "name": "Soprano Sax",
+   "family": "Woodwinds",
+   "category": "Lead",
+   "tags": [
+    "jazz",
+    "smooth"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "bassoon",
+   "name": "Bassoon",
+   "family": "Woodwinds",
+   "category": "Bass",
+   "tags": [
+    "orchestral"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "english-horn",
+   "name": "English Horn",
+   "family": "Woodwinds",
+   "category": "Lead",
+   "tags": [
+    "orchestral",
+    "pastoral"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "piccolo",
+   "name": "Piccolo",
+   "family": "Woodwinds",
+   "category": "Lead",
+   "tags": [
+    "orchestral",
+    "march"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "pan-flute",
+   "name": "Pan Flute",
+   "family": "Woodwinds",
+   "category": "Lead",
+   "tags": [
+    "andean",
+    "breathy"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "recorder",
+   "name": "Recorder",
+   "family": "Woodwinds",
+   "category": "Lead",
+   "tags": [
+    "baroque",
+    "school"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "harmonica",
+   "name": "Harmonica",
+   "family": "Woodwinds",
+   "category": "Lead",
+   "tags": [
+    "blues",
+    "folk"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "ocarina",
+   "name": "Ocarina",
+   "family": "Woodwinds",
+   "category": "Lead",
+   "tags": [
+    "game",
+    "folk"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "shakuhachi",
+   "name": "Shakuhachi",
+   "family": "Woodwinds",
+   "category": "Lead",
+   "tags": [
+    "japanese",
+    "breathy"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "breathy-flute",
+   "name": "Breathy Flute",
+   "family": "Woodwinds",
+   "category": "Lead",
+   "tags": [
+    "ambient",
+    "soft"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "saw-lead",
+   "name": "Saw Lead",
+   "family": "Synths",
+   "category": "Lead",
+   "tags": [
+    "analogue",
+    "electronic"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "square-lead",
+   "name": "Square Lead",
+   "family": "Synths",
+   "category": "Lead",
+   "tags": [
+    "analogue",
+    "electronic"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "supersaw",
+   "name": "Supersaw",
+   "family": "Synths",
+   "category": "Lead",
+   "tags": [
+    "trance",
+    "edm"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "warm-pad",
+   "name": "Warm Pad",
+   "family": "Synths",
+   "category": "Pad",
+   "tags": [
+    "analogue",
+    "ambient"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "glass-pad",
+   "name": "Glass Pad",
+   "family": "Synths",
+   "category": "Pad",
+   "tags": [
+    "digital",
+    "ambient"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "pluck-synth",
+   "name": "Pluck Synth",
+   "family": "Synths",
+   "category": "Pluck",
+   "tags": [
+    "edm",
+    "house"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "chiptune",
+   "name": "Chiptune",
+   "family": "Synths",
+   "category": "Lead",
+   "tags": [
+    "8-bit",
+    "game"
+   ],
+   "song": null,
+   "zones": 12,
+   "kit": false
+  },
+  {
+   "id": "acid-lead",
+   "name": "Acid Lead",
+   "family": "Synths",
+   "category": "Lead",
+   "tags": [
+    "acid",
+    "techno"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "sync-lead",
+   "name": "Sync Lead",
+   "family": "Synths",
+   "category": "Lead",
+   "tags": [
+    "80s",
+    "analogue"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "pwm-lead",
+   "name": "PWM Strings",
+   "family": "Synths",
+   "category": "Pad",
+   "tags": [
+    "analogue",
+    "pad"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "sine-lead",
+   "name": "Sine Lead",
+   "family": "Synths",
+   "category": "Lead",
+   "tags": [
+    "pure",
+    "whistle"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "string-machine",
+   "name": "String Machine",
+   "family": "Synths",
+   "category": "Pad",
+   "tags": [
+    "70s",
+    "ensemble"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "poly-synth",
+   "name": "Poly Synth",
+   "family": "Synths",
+   "category": "Keys",
+   "tags": [
+    "80s",
+    "analogue",
+    "synthwave"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "dark-pad",
+   "name": "Dark Pad",
+   "family": "Synths",
+   "category": "Pad",
+   "tags": [
+    "ambient",
+    "cinematic"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "choir-pad",
+   "name": "Choir Pad",
+   "family": "Synths",
+   "category": "Pad",
+   "tags": [
+    "ambient",
+    "vocal"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "air-pad",
+   "name": "Air Pad",
+   "family": "Synths",
+   "category": "Pad",
+   "tags": [
+    "ambient",
+    "breathy"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "fm-bell",
+   "name": "FM Bell",
+   "family": "Synths",
+   "category": "Keys",
+   "tags": [
+    "FM",
+    "bell"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "arp-pluck",
+   "name": "Arp Pluck",
+   "family": "Synths",
+   "category": "Pluck",
+   "tags": [
+    "arpeggio",
+    "electronic"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "hoover",
+   "name": "Hoover",
+   "family": "Synths",
+   "category": "Lead",
+   "tags": [
+    "rave",
+    "90s"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "house-stab",
+   "name": "House Stab",
+   "family": "Synths",
+   "category": "Keys",
+   "tags": [
+    "house",
+    "90s"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "trance-pluck",
+   "name": "Trance Pluck",
+   "family": "Synths",
+   "category": "Pluck",
+   "tags": [
+    "trance",
+    "edm"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "supersaw-pad",
+   "name": "Supersaw Pad",
+   "family": "Synths",
+   "category": "Pad",
+   "tags": [
+    "trance",
+    "pad"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "big-lead",
+   "name": "Big Lead",
+   "family": "Synths",
+   "category": "Lead",
+   "tags": [
+    "edm",
+    "analogue"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "soft-pad",
+   "name": "Soft Pad",
+   "family": "Synths",
+   "category": "Pad",
+   "tags": [
+    "ambient",
+    "soft"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "eighties-poly",
+   "name": "80s Brass Poly",
+   "family": "Synths",
+   "category": "Keys",
+   "tags": [
+    "80s",
+    "synthwave"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "laser-zap",
+   "name": "Laser Zap",
+   "family": "Synths",
+   "category": "FX",
+   "tags": [
+    "fx",
+    "sci-fi",
+    "imported"
+   ],
+   "song": null,
+   "zones": 3,
+   "kit": false
+  },
+  {
+   "id": "noise-sweep",
+   "name": "Noise Sweep",
+   "family": "Synths",
+   "category": "FX",
+   "tags": [
+    "fx",
+    "riser",
+    "imported"
+   ],
+   "song": null,
+   "zones": 1,
+   "kit": false
+  },
+  {
+   "id": "pwm-pad",
+   "name": "PWM Pad",
+   "family": "Synths",
+   "category": "Pad",
+   "tags": [
+    "analogue",
+    "80s"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "sweep-pad",
+   "name": "Sweep Pad",
+   "family": "Synths",
+   "category": "Pad",
+   "tags": [
+    "analogue",
+    "cinematic"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "choir-aah",
+   "name": "Choir Aah",
+   "family": "Voices",
+   "category": "Voice",
+   "tags": [
+    "choir",
+    "vocal"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "choir-ooh",
+   "name": "Choir Ooh",
+   "family": "Voices",
+   "category": "Voice",
+   "tags": [
+    "choir",
+    "vocal"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "solo-voice",
+   "name": "Solo Voice",
+   "family": "Voices",
+   "category": "Voice",
+   "tags": [
+    "vocal"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "female-ooh",
+   "name": "Female Ooh",
+   "family": "Voices",
+   "category": "Voice",
+   "tags": [
+    "choir",
+    "vocal"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "male-choir",
+   "name": "Male Choir",
+   "family": "Voices",
+   "category": "Voice",
+   "tags": [
+    "choir",
+    "vocal"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "scat-voice",
+   "name": "Scat Doo",
+   "family": "Voices",
+   "category": "Voice",
+   "tags": [
+    "jazz",
+    "vocal"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "breathy-vox",
+   "name": "Breathy Vox",
+   "family": "Voices",
+   "category": "Voice",
+   "tags": [
+    "pop",
+    "airy"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "cathedral-choir",
+   "name": "Cathedral Choir",
+   "family": "Voices",
+   "category": "Voice",
+   "tags": [
+    "choir",
+    "sacred"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "children-choir",
+   "name": "Children's Choir",
+   "family": "Voices",
+   "category": "Voice",
+   "tags": [
+    "choir",
+    "angelic"
+   ],
+   "song": null,
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "synth-voice",
+   "name": "Synth Voice",
+   "family": "Voices",
+   "category": "Voice",
+   "tags": [
+    "synth",
+    "80s"
+   ],
+   "song": null,
+   "zones": 10,
+   "kit": false
+  },
+  {
+   "id": "whistle",
+   "name": "Whistle",
+   "family": "Voices",
+   "category": "Lead",
+   "tags": [
+    "whistling",
+    "western"
+   ],
+   "song": null,
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "sitar",
+   "name": "Sitar",
+   "family": "World",
+   "category": "Pluck",
+   "tags": [
+    "indian",
+    "raga"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "koto",
+   "name": "Koto",
+   "family": "World",
+   "category": "Pluck",
+   "tags": [
+    "japanese"
+   ],
+   "song": null,
+   "zones": 9,
+   "kit": false
+  },
+  {
+   "id": "shamisen",
+   "name": "Shamisen",
+   "family": "World",
+   "category": "Pluck",
+   "tags": [
+    "japanese"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "oud",
+   "name": "Oud",
+   "family": "World",
+   "category": "Pluck",
+   "tags": [
+    "arabic",
+    "maqam"
+   ],
+   "song": null,
+   "zones": 9,
+   "kit": false
+  },
+  {
+   "id": "balalaika",
+   "name": "Balalaika",
+   "family": "World",
+   "category": "Pluck",
+   "tags": [
+    "russian",
+    "folk"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "bouzouki",
+   "name": "Bouzouki",
+   "family": "World",
+   "category": "Pluck",
+   "tags": [
+    "greek",
+    "irish"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "dulcimer",
+   "name": "Hammered Dulcimer",
+   "family": "World",
+   "category": "Keys",
+   "tags": [
+    "folk",
+    "santur"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "zither",
+   "name": "Zither",
+   "family": "World",
+   "category": "Pluck",
+   "tags": [
+    "alpine",
+    "folk"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "steel-drum",
+   "name": "Steel Drum",
+   "family": "World",
+   "category": "Keys",
+   "tags": [
+    "caribbean",
+    "calypso"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "erhu",
+   "name": "Erhu",
+   "family": "World",
+   "category": "Lead",
+   "tags": [
+    "chinese"
+   ],
+   "song": null,
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "bagpipe",
+   "name": "Bagpipe",
+   "family": "World",
+   "category": "Lead",
+   "tags": [
+    "scottish",
+    "celtic"
+   ],
+   "song": null,
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "didgeridoo",
+   "name": "Didgeridoo",
+   "family": "World",
+   "category": "Bass",
+   "tags": [
+    "australian",
+    "drone"
+   ],
+   "song": null,
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "lap-steel",
+   "name": "Lap Steel",
+   "family": "World",
+   "category": "Lead",
+   "tags": [
+    "hawaii",
+    "country"
+   ],
+   "song": null,
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "acoustic-kit",
+   "name": "Acoustic Kit",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "rock"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "electronic-kit",
+   "name": "Electronic Kit (808)",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "hip hop",
+    "808"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "dance-kit",
+   "name": "Dance Kit (909)",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "house",
+    "techno"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "jazz-brushes",
+   "name": "Jazz Brushes",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "jazz",
+    "brushes"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "rock-room",
+   "name": "Rock Room Kit",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "rock",
+    "room"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "lofi-kit",
+   "name": "Lo-Fi Kit",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "lo-fi",
+    "hip hop"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "trap-kit",
+   "name": "Trap Kit",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "trap",
+    "808"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "funk-kit",
+   "name": "Funk Kit",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "funk",
+    "dry"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "vintage-rhythm",
+   "name": "Vintage Rhythm Box",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "vintage",
+    "70s"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "linn-kit",
+   "name": "Linn Kit",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "80s",
+    "pop"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "techno-kit",
+   "name": "Techno Kit",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "techno",
+    "industrial"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "breakbeat-kit",
+   "name": "Breakbeat Kit",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "breakbeat",
+    "jungle"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "707-kit",
+   "name": "Drum Machine 707",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "80s",
+    "house"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "electro-kit",
+   "name": "Electro Kit",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "80s",
+    "electro"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "reggae-kit",
+   "name": "Reggae Kit",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "reggae",
+    "one drop"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "stadium-kit",
+   "name": "Stadium Kit",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "rock",
+    "arena"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "sp-hiphop-kit",
+   "name": "Dusty Sampler Kit",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "hip hop",
+    "boom bap"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "jungle-kit",
+   "name": "Jungle Kit",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "jungle",
+    "drum and bass"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "garage-kit",
+   "name": "Garage Kit",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "punk",
+    "garage"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "marching-kit",
+   "name": "Marching Drumline",
+   "family": "Drums",
+   "category": "Snare",
+   "tags": [
+    "kit",
+    "marching",
+    "drumline"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "industrial-kit",
+   "name": "Industrial Kit",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "industrial",
+    "metal"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "afro-kit",
+   "name": "Afro Kit",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "afrobeat",
+    "world"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "80s-kit",
+   "name": "80s Drum Machine",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "80s",
+    "707"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "boombap-kit",
+   "name": "Boom Bap Kit",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "hip hop",
+    "90s"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "simmons-kit",
+   "name": "Electronic Toms (Simmons)",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "80s",
+    "gated"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "rock-kit",
+   "name": "Heavy Rock Kit",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "rock",
+    "big room"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "vintage-kit",
+   "name": "Vintage 70s Kit",
+   "family": "Drums",
+   "category": "Kick",
+   "tags": [
+    "kit",
+    "70s",
+    "dry"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "latin-percussion",
+   "name": "Latin Percussion",
+   "family": "Percussion",
+   "category": "Percussion",
+   "tags": [
+    "kit",
+    "latin",
+    "salsa"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "hand-percussion",
+   "name": "Hand Percussion",
+   "family": "Percussion",
+   "category": "Percussion",
+   "tags": [
+    "kit",
+    "acoustic",
+    "world"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "orchestral-percussion",
+   "name": "Orchestral Percussion",
+   "family": "Percussion",
+   "category": "Percussion",
+   "tags": [
+    "kit",
+    "orchestral",
+    "film"
+   ],
+   "song": null,
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "big-bad-john-bass",
+   "name": "Big Bad John Bass",
+   "family": "From songs",
+   "category": "Bass",
+   "tags": [
+    "A Cappella / Bass Vocal",
+    "from a song"
+   ],
+   "song": "Big Bad John",
+   "zones": 4,
+   "kit": false
+  },
+  {
+   "id": "big-bad-john-guitar",
+   "name": "Big Bad John Guitar",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "A Cappella / Bass Vocal",
+    "from a song"
+   ],
+   "song": "Big Bad John",
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "big-bad-john-kit",
+   "name": "Big Bad John Kit",
+   "family": "From songs",
+   "category": "Kick",
+   "tags": [
+    "A Cappella / Bass Vocal",
+    "from a song",
+    "kit"
+   ],
+   "song": "Big Bad John",
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "big-bad-john-other-keys",
+   "name": "Big Bad John Synth Keys",
+   "family": "From songs",
+   "category": "Keys",
+   "tags": [
+    "A Cappella / Bass Vocal",
+    "from a song"
+   ],
+   "song": "Big Bad John",
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "big-bad-john-other-lead",
+   "name": "Big Bad John Synth Pluck",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "A Cappella / Bass Vocal",
+    "from a song"
+   ],
+   "song": "Big Bad John",
+   "zones": 3,
+   "kit": false
+  },
+  {
+   "id": "big-bad-john-vocals",
+   "name": "Big Bad John Vocals",
+   "family": "From songs",
+   "category": "Voice",
+   "tags": [
+    "A Cappella / Bass Vocal",
+    "from a song"
+   ],
+   "song": "Big Bad John",
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "blame-game-bass",
+   "name": "Blame Game Bass",
+   "family": "From songs",
+   "category": "Bass",
+   "tags": [
+    "Jazz / Funk Piano",
+    "from a song"
+   ],
+   "song": "Blame Game",
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "blame-game-guitar",
+   "name": "Blame Game Guitar",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Jazz / Funk Piano",
+    "from a song"
+   ],
+   "song": "Blame Game",
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "blame-game-kit",
+   "name": "Blame Game Kit",
+   "family": "From songs",
+   "category": "Kick",
+   "tags": [
+    "Jazz / Funk Piano",
+    "from a song",
+    "kit"
+   ],
+   "song": "Blame Game",
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "blame-game-piano",
+   "name": "Blame Game Piano",
+   "family": "From songs",
+   "category": "Keys",
+   "tags": [
+    "Jazz / Funk Piano",
+    "from a song"
+   ],
+   "song": "Blame Game",
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "blame-game-other-pad",
+   "name": "Blame Game Strings",
+   "family": "From songs",
+   "category": "Pad",
+   "tags": [
+    "Jazz / Funk Piano",
+    "from a song"
+   ],
+   "song": "Blame Game",
+   "zones": 4,
+   "kit": false
+  },
+  {
+   "id": "blame-game-other-lead",
+   "name": "Blame Game Synth Lead",
+   "family": "From songs",
+   "category": "Lead",
+   "tags": [
+    "Jazz / Funk Piano",
+    "from a song"
+   ],
+   "song": "Blame Game",
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "blame-game-other-keys",
+   "name": "Blame Game Synth Pluck",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Jazz / Funk Piano",
+    "from a song"
+   ],
+   "song": "Blame Game",
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "c-est-beau-la-bourgeoisie-extended-bass",
+   "name": "C'est beau la bourgeoisie (Extended) Bass",
+   "family": "From songs",
+   "category": "Bass",
+   "tags": [
+    "Electro House",
+    "from a song"
+   ],
+   "song": "C'est beau la bourgeoisie (Extended)",
+   "zones": 3,
+   "kit": false
+  },
+  {
+   "id": "c-est-beau-la-bourgeoisie-extended-guitar",
+   "name": "C'est beau la bourgeoisie (Extended) Guitar",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Electro House",
+    "from a song"
+   ],
+   "song": "C'est beau la bourgeoisie (Extended)",
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "c-est-beau-la-bourgeoisie-extended-kit",
+   "name": "C'est beau la bourgeoisie (Extended) Kit",
+   "family": "From songs",
+   "category": "Kick",
+   "tags": [
+    "Electro House",
+    "from a song",
+    "kit"
+   ],
+   "song": "C'est beau la bourgeoisie (Extended)",
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "c-est-beau-la-bourgeoisie-extended-piano",
+   "name": "C'est beau la bourgeoisie (Extended) Piano",
+   "family": "From songs",
+   "category": "Keys",
+   "tags": [
+    "Electro House",
+    "from a song"
+   ],
+   "song": "C'est beau la bourgeoisie (Extended)",
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "c-est-beau-la-bourgeoisie-extended-other-pad",
+   "name": "C'est beau la bourgeoisie (Extended) Strings",
+   "family": "From songs",
+   "category": "Pad",
+   "tags": [
+    "Electro House",
+    "from a song"
+   ],
+   "song": "C'est beau la bourgeoisie (Extended)",
+   "zones": 3,
+   "kit": false
+  },
+  {
+   "id": "c-est-beau-la-bourgeoisie-extended-other-keys",
+   "name": "C'est beau la bourgeoisie (Extended) Synth Keys",
+   "family": "From songs",
+   "category": "Keys",
+   "tags": [
+    "Electro House",
+    "from a song"
+   ],
+   "song": "C'est beau la bourgeoisie (Extended)",
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "c-est-beau-la-bourgeoisie-extended-other-lead",
+   "name": "C'est beau la bourgeoisie (Extended) Synth Pluck",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Electro House",
+    "from a song"
+   ],
+   "song": "C'est beau la bourgeoisie (Extended)",
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "c-est-beau-la-bourgeoisie-extended-vocals",
+   "name": "C'est beau la bourgeoisie (Extended) Vocals",
+   "family": "From songs",
+   "category": "Voice",
+   "tags": [
+    "Electro House",
+    "from a song"
+   ],
+   "song": "C'est beau la bourgeoisie (Extended)",
+   "zones": 4,
+   "kit": false
+  },
+  {
+   "id": "c-est-beau-la-bourgeoisie-radio-edit-bass",
+   "name": "C'est beau la bourgeoisie (Radio Edit) Bass",
+   "family": "From songs",
+   "category": "Bass",
+   "tags": [
+    "Electro House",
+    "from a song"
+   ],
+   "song": "C'est beau la bourgeoisie (Radio Edit)",
+   "zones": 3,
+   "kit": false
+  },
+  {
+   "id": "c-est-beau-la-bourgeoisie-radio-edit-guitar",
+   "name": "C'est beau la bourgeoisie (Radio Edit) Guitar",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Electro House",
+    "from a song"
+   ],
+   "song": "C'est beau la bourgeoisie (Radio Edit)",
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "c-est-beau-la-bourgeoisie-radio-edit-kit",
+   "name": "C'est beau la bourgeoisie (Radio Edit) Kit",
+   "family": "From songs",
+   "category": "Kick",
+   "tags": [
+    "Electro House",
+    "from a song",
+    "kit"
+   ],
+   "song": "C'est beau la bourgeoisie (Radio Edit)",
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "c-est-beau-la-bourgeoisie-radio-edit-piano",
+   "name": "C'est beau la bourgeoisie (Radio Edit) Piano",
+   "family": "From songs",
+   "category": "Keys",
+   "tags": [
+    "Electro House",
+    "from a song"
+   ],
+   "song": "C'est beau la bourgeoisie (Radio Edit)",
+   "zones": 3,
+   "kit": false
+  },
+  {
+   "id": "c-est-beau-la-bourgeoisie-radio-edit-other-pad",
+   "name": "C'est beau la bourgeoisie (Radio Edit) Strings",
+   "family": "From songs",
+   "category": "Pad",
+   "tags": [
+    "Electro House",
+    "from a song"
+   ],
+   "song": "C'est beau la bourgeoisie (Radio Edit)",
+   "zones": 3,
+   "kit": false
+  },
+  {
+   "id": "c-est-beau-la-bourgeoisie-radio-edit-other-keys",
+   "name": "C'est beau la bourgeoisie (Radio Edit) Synth Keys",
+   "family": "From songs",
+   "category": "Keys",
+   "tags": [
+    "Electro House",
+    "from a song"
+   ],
+   "song": "C'est beau la bourgeoisie (Radio Edit)",
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "c-est-beau-la-bourgeoisie-radio-edit-other-lead",
+   "name": "C'est beau la bourgeoisie (Radio Edit) Synth Lead",
+   "family": "From songs",
+   "category": "Lead",
+   "tags": [
+    "Electro House",
+    "from a song"
+   ],
+   "song": "C'est beau la bourgeoisie (Radio Edit)",
+   "zones": 3,
+   "kit": false
+  },
+  {
+   "id": "c-est-beau-la-bourgeoisie-radio-edit-vocals",
+   "name": "C'est beau la bourgeoisie (Radio Edit) Vocals",
+   "family": "From songs",
+   "category": "Voice",
+   "tags": [
+    "Electro House",
+    "from a song"
+   ],
+   "song": "C'est beau la bourgeoisie (Radio Edit)",
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "city-bgm-bass",
+   "name": "City BGM Bass",
+   "family": "From songs",
+   "category": "Bass",
+   "tags": [
+    "City pop / BGM",
+    "from a song"
+   ],
+   "song": "City BGM",
+   "zones": 2,
+   "kit": false
+  },
+  {
+   "id": "city-bgm-kit",
+   "name": "City BGM Kit",
+   "family": "From songs",
+   "category": "Kick",
+   "tags": [
+    "City pop / BGM",
+    "from a song",
+    "kit"
+   ],
+   "song": "City BGM",
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "city-bgm-piano",
+   "name": "City BGM Piano",
+   "family": "From songs",
+   "category": "Keys",
+   "tags": [
+    "City pop / BGM",
+    "from a song"
+   ],
+   "song": "City BGM",
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "come-on-bass",
+   "name": "Come On Bass",
+   "family": "From songs",
+   "category": "Bass",
+   "tags": [
+    "Indie Rock",
+    "from a song"
+   ],
+   "song": "Come On",
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "come-on-guitar",
+   "name": "Come On Guitar",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Indie Rock",
+    "from a song"
+   ],
+   "song": "Come On",
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "come-on-kit",
+   "name": "Come On Kit",
+   "family": "From songs",
+   "category": "Kick",
+   "tags": [
+    "Indie Rock",
+    "from a song",
+    "kit"
+   ],
+   "song": "Come On",
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "come-on-other-keys",
+   "name": "Come On Synth Keys",
+   "family": "From songs",
+   "category": "Keys",
+   "tags": [
+    "Indie Rock",
+    "from a song"
+   ],
+   "song": "Come On",
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "come-on-other-lead",
+   "name": "Come On Synth Pluck",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Indie Rock",
+    "from a song"
+   ],
+   "song": "Come On",
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "come-on-vocals",
+   "name": "Come On Vocals",
+   "family": "From songs",
+   "category": "Voice",
+   "tags": [
+    "Indie Rock",
+    "from a song"
+   ],
+   "song": "Come On",
+   "zones": 3,
+   "kit": false
+  },
+  {
+   "id": "cosby-sweater-bass",
+   "name": "Cosby Sweater Bass",
+   "family": "From songs",
+   "category": "Bass",
+   "tags": [
+    "Deep House",
+    "from a song"
+   ],
+   "song": "Cosby Sweater",
+   "zones": 2,
+   "kit": false
+  },
+  {
+   "id": "cosby-sweater-guitar",
+   "name": "Cosby Sweater Guitar",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Deep House",
+    "from a song"
+   ],
+   "song": "Cosby Sweater",
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "cosby-sweater-kit",
+   "name": "Cosby Sweater Kit",
+   "family": "From songs",
+   "category": "Kick",
+   "tags": [
+    "Deep House",
+    "from a song",
+    "kit"
+   ],
+   "song": "Cosby Sweater",
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "cosby-sweater-other-pad",
+   "name": "Cosby Sweater Strings",
+   "family": "From songs",
+   "category": "Pad",
+   "tags": [
+    "Deep House",
+    "from a song"
+   ],
+   "song": "Cosby Sweater",
+   "zones": 3,
+   "kit": false
+  },
+  {
+   "id": "cosby-sweater-other-keys",
+   "name": "Cosby Sweater Synth Keys",
+   "family": "From songs",
+   "category": "Keys",
+   "tags": [
+    "Deep House",
+    "from a song"
+   ],
+   "song": "Cosby Sweater",
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "cosby-sweater-other-lead",
+   "name": "Cosby Sweater Synth Pluck",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Deep House",
+    "from a song"
+   ],
+   "song": "Cosby Sweater",
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "cosby-sweater-vocals",
+   "name": "Cosby Sweater Vocals",
+   "family": "From songs",
+   "category": "Voice",
+   "tags": [
+    "Deep House",
+    "from a song"
+   ],
+   "song": "Cosby Sweater",
+   "zones": 4,
+   "kit": false
+  },
+  {
+   "id": "deixe-me-ir-liva-remix-bass",
+   "name": "Deixe-Me Ir (LIVA Remix) Bass",
+   "family": "From songs",
+   "category": "Bass",
+   "tags": [
+    "Electronic / Rap",
+    "from a song"
+   ],
+   "song": "Deixe-Me Ir (LIVA Remix)",
+   "zones": 3,
+   "kit": false
+  },
+  {
+   "id": "deixe-me-ir-liva-remix-guitar",
+   "name": "Deixe-Me Ir (LIVA Remix) Guitar",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Electronic / Rap",
+    "from a song"
+   ],
+   "song": "Deixe-Me Ir (LIVA Remix)",
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "deixe-me-ir-liva-remix-kit",
+   "name": "Deixe-Me Ir (LIVA Remix) Kit",
+   "family": "From songs",
+   "category": "Kick",
+   "tags": [
+    "Electronic / Rap",
+    "from a song",
+    "kit"
+   ],
+   "song": "Deixe-Me Ir (LIVA Remix)",
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "deixe-me-ir-liva-remix-other-pad",
+   "name": "Deixe-Me Ir (LIVA Remix) Pad",
+   "family": "From songs",
+   "category": "Pad",
+   "tags": [
+    "Electronic / Rap",
+    "from a song"
+   ],
+   "song": "Deixe-Me Ir (LIVA Remix)",
+   "zones": 4,
+   "kit": false
+  },
+  {
+   "id": "deixe-me-ir-liva-remix-other-lead",
+   "name": "Deixe-Me Ir (LIVA Remix) Synth Lead",
+   "family": "From songs",
+   "category": "Lead",
+   "tags": [
+    "Electronic / Rap",
+    "from a song"
+   ],
+   "song": "Deixe-Me Ir (LIVA Remix)",
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "deixe-me-ir-liva-remix-other-keys",
+   "name": "Deixe-Me Ir (LIVA Remix) Synth Pluck",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Electronic / Rap",
+    "from a song"
+   ],
+   "song": "Deixe-Me Ir (LIVA Remix)",
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "deixe-me-ir-liva-remix-vocals",
+   "name": "Deixe-Me Ir (LIVA Remix) Vocals",
+   "family": "From songs",
+   "category": "Voice",
+   "tags": [
+    "Electronic / Rap",
+    "from a song"
+   ],
+   "song": "Deixe-Me Ir (LIVA Remix)",
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "edyn-bass",
+   "name": "Edyn Bass",
+   "family": "From songs",
+   "category": "Bass",
+   "tags": [
+    "Club / EDM",
+    "from a song"
+   ],
+   "song": "Edyn",
+   "zones": 4,
+   "kit": false
+  },
+  {
+   "id": "edyn-guitar",
+   "name": "Edyn Guitar",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Club / EDM",
+    "from a song"
+   ],
+   "song": "Edyn",
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "edyn-kit",
+   "name": "Edyn Kit",
+   "family": "From songs",
+   "category": "Kick",
+   "tags": [
+    "Club / EDM",
+    "from a song",
+    "kit"
+   ],
+   "song": "Edyn",
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "experience-solo-piano-kit",
+   "name": "Experience (Solo Piano) Kit",
+   "family": "From songs",
+   "category": "Kick",
+   "tags": [
+    "Modern Classical",
+    "from a song",
+    "kit"
+   ],
+   "song": "Experience (Solo Piano)",
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "experience-solo-piano-other-pad",
+   "name": "Experience (Solo Piano) Pad",
+   "family": "From songs",
+   "category": "Pad",
+   "tags": [
+    "Modern Classical",
+    "from a song"
+   ],
+   "song": "Experience (Solo Piano)",
+   "zones": 4,
+   "kit": false
+  },
+  {
+   "id": "experience-solo-piano-piano",
+   "name": "Experience (Solo Piano) Piano",
+   "family": "From songs",
+   "category": "Keys",
+   "tags": [
+    "Modern Classical",
+    "from a song"
+   ],
+   "song": "Experience (Solo Piano)",
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "experience-solo-piano-other-keys",
+   "name": "Experience (Solo Piano) Synth Keys",
+   "family": "From songs",
+   "category": "Keys",
+   "tags": [
+    "Modern Classical",
+    "from a song"
+   ],
+   "song": "Experience (Solo Piano)",
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "experience-solo-piano-other-lead",
+   "name": "Experience (Solo Piano) Synth Lead",
+   "family": "From songs",
+   "category": "Lead",
+   "tags": [
+    "Modern Classical",
+    "from a song"
+   ],
+   "song": "Experience (Solo Piano)",
+   "zones": 2,
+   "kit": false
+  },
+  {
+   "id": "get-back-bass",
+   "name": "Get Back Bass",
+   "family": "From songs",
+   "category": "Bass",
+   "tags": [
+    "Hip-Hop",
+    "from a song"
+   ],
+   "song": "Get Back",
+   "zones": 2,
+   "kit": false
+  },
+  {
+   "id": "get-back-guitar",
+   "name": "Get Back Guitar",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Hip-Hop",
+    "from a song"
+   ],
+   "song": "Get Back",
+   "zones": 3,
+   "kit": false
+  },
+  {
+   "id": "get-back-kit",
+   "name": "Get Back Kit",
+   "family": "From songs",
+   "category": "Kick",
+   "tags": [
+    "Hip-Hop",
+    "from a song",
+    "kit"
+   ],
+   "song": "Get Back",
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "get-back-other-pad",
+   "name": "Get Back Pad",
+   "family": "From songs",
+   "category": "Pad",
+   "tags": [
+    "Hip-Hop",
+    "from a song"
+   ],
+   "song": "Get Back",
+   "zones": 1,
+   "kit": false
+  },
+  {
+   "id": "get-back-piano",
+   "name": "Get Back Piano",
+   "family": "From songs",
+   "category": "Keys",
+   "tags": [
+    "Hip-Hop",
+    "from a song"
+   ],
+   "song": "Get Back",
+   "zones": 3,
+   "kit": false
+  },
+  {
+   "id": "get-back-other-keys",
+   "name": "Get Back Synth Keys",
+   "family": "From songs",
+   "category": "Keys",
+   "tags": [
+    "Hip-Hop",
+    "from a song"
+   ],
+   "song": "Get Back",
+   "zones": 2,
+   "kit": false
+  },
+  {
+   "id": "get-back-other-lead",
+   "name": "Get Back Synth Lead",
+   "family": "From songs",
+   "category": "Lead",
+   "tags": [
+    "Hip-Hop",
+    "from a song"
+   ],
+   "song": "Get Back",
+   "zones": 4,
+   "kit": false
+  },
+  {
+   "id": "get-back-vocals",
+   "name": "Get Back Vocals",
+   "family": "From songs",
+   "category": "Voice",
+   "tags": [
+    "Hip-Hop",
+    "from a song"
+   ],
+   "song": "Get Back",
+   "zones": 4,
+   "kit": false
+  },
+  {
+   "id": "happy-epic-bass",
+   "name": "Happy Epic Bass",
+   "family": "From songs",
+   "category": "Bass",
+   "tags": [
+    "Epic pop",
+    "from a song"
+   ],
+   "song": "Happy Epic",
+   "zones": 2,
+   "kit": false
+  },
+  {
+   "id": "happy-epic-kit",
+   "name": "Happy Epic Kit",
+   "family": "From songs",
+   "category": "Kick",
+   "tags": [
+    "Epic pop",
+    "from a song",
+    "kit"
+   ],
+   "song": "Happy Epic",
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "happy-epic-piano",
+   "name": "Happy Epic Piano",
+   "family": "From songs",
+   "category": "Keys",
+   "tags": [
+    "Epic pop",
+    "from a song"
+   ],
+   "song": "Happy Epic",
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "happy-epic-vocals",
+   "name": "Happy Epic Vocals",
+   "family": "From songs",
+   "category": "Voice",
+   "tags": [
+    "Epic pop",
+    "from a song"
+   ],
+   "song": "Happy Epic",
+   "zones": 3,
+   "kit": false
+  },
+  {
+   "id": "haunting-echoes-bass",
+   "name": "Haunting Echoes Bass",
+   "family": "From songs",
+   "category": "Bass",
+   "tags": [
+    "Dark cinematic",
+    "from a song"
+   ],
+   "song": "Haunting Echoes",
+   "zones": 4,
+   "kit": false
+  },
+  {
+   "id": "haunting-echoes-guitar",
+   "name": "Haunting Echoes Guitar",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Dark cinematic",
+    "from a song"
+   ],
+   "song": "Haunting Echoes",
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "haunting-echoes-kit",
+   "name": "Haunting Echoes Kit",
+   "family": "From songs",
+   "category": "Kick",
+   "tags": [
+    "Dark cinematic",
+    "from a song",
+    "kit"
+   ],
+   "song": "Haunting Echoes",
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "haunting-echoes-piano",
+   "name": "Haunting Echoes Piano",
+   "family": "From songs",
+   "category": "Keys",
+   "tags": [
+    "Dark cinematic",
+    "from a song"
+   ],
+   "song": "Haunting Echoes",
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "haunting-echoes-vocals",
+   "name": "Haunting Echoes Vocals",
+   "family": "From songs",
+   "category": "Voice",
+   "tags": [
+    "Dark cinematic",
+    "from a song"
+   ],
+   "song": "Haunting Echoes",
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "hold-the-line-bass",
+   "name": "Hold the Line Bass",
+   "family": "From songs",
+   "category": "Bass",
+   "tags": [
+    "Classic Rock",
+    "from a song"
+   ],
+   "song": "Hold the Line",
+   "zones": 3,
+   "kit": false
+  },
+  {
+   "id": "hold-the-line-guitar",
+   "name": "Hold the Line Guitar",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Classic Rock",
+    "from a song"
+   ],
+   "song": "Hold the Line",
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "hold-the-line-kit",
+   "name": "Hold the Line Kit",
+   "family": "From songs",
+   "category": "Kick",
+   "tags": [
+    "Classic Rock",
+    "from a song",
+    "kit"
+   ],
+   "song": "Hold the Line",
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "hold-the-line-other-pad",
+   "name": "Hold the Line Pad",
+   "family": "From songs",
+   "category": "Pad",
+   "tags": [
+    "Classic Rock",
+    "from a song"
+   ],
+   "song": "Hold the Line",
+   "zones": 4,
+   "kit": false
+  },
+  {
+   "id": "hold-the-line-piano",
+   "name": "Hold the Line Piano",
+   "family": "From songs",
+   "category": "Keys",
+   "tags": [
+    "Classic Rock",
+    "from a song"
+   ],
+   "song": "Hold the Line",
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "hold-the-line-other-lead",
+   "name": "Hold the Line Synth Lead",
+   "family": "From songs",
+   "category": "Lead",
+   "tags": [
+    "Classic Rock",
+    "from a song"
+   ],
+   "song": "Hold the Line",
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "hold-the-line-other-keys",
+   "name": "Hold the Line Synth Pluck",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Classic Rock",
+    "from a song"
+   ],
+   "song": "Hold the Line",
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "hold-the-line-vocals",
+   "name": "Hold the Line Vocals",
+   "family": "From songs",
+   "category": "Voice",
+   "tags": [
+    "Classic Rock",
+    "from a song"
+   ],
+   "song": "Hold the Line",
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "hyper-techno-2-bass",
+   "name": "Hyper Techno 2 Bass",
+   "family": "From songs",
+   "category": "Bass",
+   "tags": [
+    "Techno",
+    "from a song"
+   ],
+   "song": "Hyper Techno 2",
+   "zones": 3,
+   "kit": false
+  },
+  {
+   "id": "hyper-techno-2-guitar",
+   "name": "Hyper Techno 2 Guitar",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Techno",
+    "from a song"
+   ],
+   "song": "Hyper Techno 2",
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "hyper-techno-2-kit",
+   "name": "Hyper Techno 2 Kit",
+   "family": "From songs",
+   "category": "Kick",
+   "tags": [
+    "Techno",
+    "from a song",
+    "kit"
+   ],
+   "song": "Hyper Techno 2",
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "hyper-techno-2-vocals",
+   "name": "Hyper Techno 2 Vocals",
+   "family": "From songs",
+   "category": "Voice",
+   "tags": [
+    "Techno",
+    "from a song"
+   ],
+   "song": "Hyper Techno 2",
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "miradar-bass",
+   "name": "Miradar Bass",
+   "family": "From songs",
+   "category": "Bass",
+   "tags": [
+    "Downtempo",
+    "from a song"
+   ],
+   "song": "Miradar",
+   "zones": 4,
+   "kit": false
+  },
+  {
+   "id": "miradar-guitar",
+   "name": "Miradar Guitar",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Downtempo",
+    "from a song"
+   ],
+   "song": "Miradar",
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "miradar-kit",
+   "name": "Miradar Kit",
+   "family": "From songs",
+   "category": "Kick",
+   "tags": [
+    "Downtempo",
+    "from a song",
+    "kit"
+   ],
+   "song": "Miradar",
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "miradar-piano",
+   "name": "Miradar Piano",
+   "family": "From songs",
+   "category": "Keys",
+   "tags": [
+    "Downtempo",
+    "from a song"
+   ],
+   "song": "Miradar",
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "palladio-i-allegretto-bass",
+   "name": "Palladio I. Allegretto Bass",
+   "family": "From songs",
+   "category": "Bass",
+   "tags": [
+    "Orchestral Strings",
+    "from a song"
+   ],
+   "song": "Palladio I. Allegretto",
+   "zones": 1,
+   "kit": false
+  },
+  {
+   "id": "palladio-i-allegretto-guitar",
+   "name": "Palladio I. Allegretto Guitar",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Orchestral Strings",
+    "from a song"
+   ],
+   "song": "Palladio I. Allegretto",
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "palladio-i-allegretto-kit",
+   "name": "Palladio I. Allegretto Kit",
+   "family": "From songs",
+   "category": "Kick",
+   "tags": [
+    "Orchestral Strings",
+    "from a song",
+    "kit"
+   ],
+   "song": "Palladio I. Allegretto",
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "palladio-i-allegretto-other-pad",
+   "name": "Palladio I. Allegretto Pad",
+   "family": "From songs",
+   "category": "Pad",
+   "tags": [
+    "Orchestral Strings",
+    "from a song"
+   ],
+   "song": "Palladio I. Allegretto",
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "palladio-i-allegretto-other-keys",
+   "name": "Palladio I. Allegretto Synth Keys",
+   "family": "From songs",
+   "category": "Keys",
+   "tags": [
+    "Orchestral Strings",
+    "from a song"
+   ],
+   "song": "Palladio I. Allegretto",
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "palladio-i-allegretto-other-lead",
+   "name": "Palladio I. Allegretto Synth Pluck",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Orchestral Strings",
+    "from a song"
+   ],
+   "song": "Palladio I. Allegretto",
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "soul-town-bass",
+   "name": "Soul Town Bass",
+   "family": "From songs",
+   "category": "Bass",
+   "tags": [
+    "Indie / Soul",
+    "from a song"
+   ],
+   "song": "Soul Town",
+   "zones": 3,
+   "kit": false
+  },
+  {
+   "id": "soul-town-guitar",
+   "name": "Soul Town Guitar",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Indie / Soul",
+    "from a song"
+   ],
+   "song": "Soul Town",
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "soul-town-kit",
+   "name": "Soul Town Kit",
+   "family": "From songs",
+   "category": "Kick",
+   "tags": [
+    "Indie / Soul",
+    "from a song",
+    "kit"
+   ],
+   "song": "Soul Town",
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "soul-town-other-pad",
+   "name": "Soul Town Strings",
+   "family": "From songs",
+   "category": "Pad",
+   "tags": [
+    "Indie / Soul",
+    "from a song"
+   ],
+   "song": "Soul Town",
+   "zones": 3,
+   "kit": false
+  },
+  {
+   "id": "soul-town-other-keys",
+   "name": "Soul Town Synth Keys",
+   "family": "From songs",
+   "category": "Keys",
+   "tags": [
+    "Indie / Soul",
+    "from a song"
+   ],
+   "song": "Soul Town",
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "soul-town-other-lead",
+   "name": "Soul Town Synth Lead",
+   "family": "From songs",
+   "category": "Lead",
+   "tags": [
+    "Indie / Soul",
+    "from a song"
+   ],
+   "song": "Soul Town",
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "soul-town-vocals",
+   "name": "Soul Town Vocals",
+   "family": "From songs",
+   "category": "Voice",
+   "tags": [
+    "Indie / Soul",
+    "from a song"
+   ],
+   "song": "Soul Town",
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "vivaldi-variation-guitar",
+   "name": "Vivaldi Variation Guitar",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Piano & Strings",
+    "from a song"
+   ],
+   "song": "Vivaldi Variation",
+   "zones": 6,
+   "kit": false
+  },
+  {
+   "id": "vivaldi-variation-kit",
+   "name": "Vivaldi Variation Kit",
+   "family": "From songs",
+   "category": "Kick",
+   "tags": [
+    "Piano & Strings",
+    "from a song",
+    "kit"
+   ],
+   "song": "Vivaldi Variation",
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "vivaldi-variation-other-pad",
+   "name": "Vivaldi Variation Pad",
+   "family": "From songs",
+   "category": "Pad",
+   "tags": [
+    "Piano & Strings",
+    "from a song"
+   ],
+   "song": "Vivaldi Variation",
+   "zones": 2,
+   "kit": false
+  },
+  {
+   "id": "vivaldi-variation-piano",
+   "name": "Vivaldi Variation Piano",
+   "family": "From songs",
+   "category": "Keys",
+   "tags": [
+    "Piano & Strings",
+    "from a song"
+   ],
+   "song": "Vivaldi Variation",
+   "zones": 7,
+   "kit": false
+  },
+  {
+   "id": "vivaldi-variation-other-keys",
+   "name": "Vivaldi Variation Synth Keys",
+   "family": "From songs",
+   "category": "Keys",
+   "tags": [
+    "Piano & Strings",
+    "from a song"
+   ],
+   "song": "Vivaldi Variation",
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "vivaldi-variation-other-lead",
+   "name": "Vivaldi Variation Synth Pluck",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Piano & Strings",
+    "from a song"
+   ],
+   "song": "Vivaldi Variation",
+   "zones": 5,
+   "kit": false
+  }
+ ]
+}

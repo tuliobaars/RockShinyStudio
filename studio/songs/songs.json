@@ -1,0 +1,145 @@
+{
+  "format": "rockshiny-songs/1",
+  "note": "Copyright-free songs, supplied as free to use: the songs the Studio takes apart. Titles and artists are read from the original file names (Pixabay-style: uploader-title-id); genres by ear (the first four) or from their tempo and colour (the last two). The page reads each song from <id>/song.js (its MP3 in a script); the MP3 files here are the build's input and are not in the repository (.gitignore).",
+  "songs": [
+    {
+      "file": "edyn.mp3",
+      "title": "Edyn",
+      "artist": "Audio Club",
+      "genre": "Club / EDM",
+      "id": "edyn",
+      "pixabay": "audio-club-edyn-audio-club-edyn-343275"
+    },
+    {
+      "file": "hyper-techno-2.mp3",
+      "title": "Hyper Techno 2",
+      "artist": "AudioClubz",
+      "genre": "Techno",
+      "id": "hyper-techno-2",
+      "pixabay": "audioclubz-audio-club-hyper-techno-2-319836"
+    },
+    {
+      "file": "happy-epic.mp3",
+      "title": "Happy Epic",
+      "artist": "AudioDollar",
+      "genre": "Epic pop",
+      "id": "happy-epic",
+      "pixabay": "audiodollar-happy-epic-362840"
+    },
+    {
+      "file": "city-bgm.mp3",
+      "title": "City BGM",
+      "artist": "kimurasukuru",
+      "genre": "City pop / BGM",
+      "id": "city-bgm",
+      "pixabay": "kimurasukuru-city-bgm-336601"
+    },
+    {
+      "file": "miradar.mp3",
+      "title": "Miradar",
+      "artist": "miradar",
+      "genre": "Downtempo",
+      "id": "miradar",
+      "pixabay": "miradar--294311"
+    },
+    {
+      "file": "haunting-echoes.mp3",
+      "title": "Haunting Echoes",
+      "artist": "u_u22nqmtaem",
+      "genre": "Dark cinematic",
+      "id": "haunting-echoes",
+      "pixabay": "u_u22nqmtaem-audio-1-haunting-echoes-311784"
+    },
+    {
+      "file": "big-bad-john.mp3",
+      "title": "Big Bad John",
+      "artist": "Geoff Castellucci",
+      "genre": "A Cappella / Bass Vocal",
+      "id": "big-bad-john"
+    },
+    {
+      "file": "blame-game.mp3",
+      "title": "Blame Game",
+      "artist": "Luca Sestak",
+      "genre": "Jazz / Funk Piano",
+      "id": "blame-game"
+    },
+    {
+      "file": "experience-solo-piano.mp3",
+      "title": "Experience (Solo Piano)",
+      "artist": "Ludovico Einaudi",
+      "genre": "Modern Classical",
+      "id": "experience-solo-piano"
+    },
+    {
+      "file": "jenkins-palladio.mp3",
+      "title": "Palladio I. Allegretto",
+      "artist": "Karl Jenkins",
+      "genre": "Orchestral Strings",
+      "id": "jenkins-palladio"
+    },
+    {
+      "file": "soul-town.mp3",
+      "title": "Soul Town",
+      "artist": "Motherhood",
+      "genre": "Indie / Soul",
+      "id": "soul-town"
+    },
+    {
+      "file": "vivaldi-variation.mp3",
+      "title": "Vivaldi Variation",
+      "artist": "Florian Christl",
+      "genre": "Piano & Strings",
+      "id": "vivaldi-variation"
+    },
+    {
+      "file": "C'est beau la bourgeoisie (Extended French Mix) - Discobitch.mp3",
+      "title": "C'est beau la bourgeoisie (Extended)",
+      "artist": "Discobitch",
+      "genre": "Electro House",
+      "id": "cest-beau-la-bourgeoisie-extended"
+    },
+    {
+      "file": "Cest beau la bourgeoisie Radio Edit.mp3",
+      "title": "C'est beau la bourgeoisie (Radio Edit)",
+      "artist": "Discobitch",
+      "genre": "Electro House",
+      "id": "cest-beau-la-bourgeoisie-radio"
+    },
+    {
+      "file": "Come On - Chair Model.mp3",
+      "title": "Come On",
+      "artist": "Chair Model",
+      "genre": "Indie Rock",
+      "id": "come-on-chair-model"
+    },
+    {
+      "file": "Deixe-Me Ir (LIVA Remix) - 1Kilo.mp3",
+      "title": "Deixe-Me Ir (LIVA Remix)",
+      "artist": "1Kilo & LIVA",
+      "genre": "Electronic / Rap",
+      "id": "deixe-me-ir-liva-remix"
+    },
+    {
+      "file": "Hold the Line - Toto.mp3",
+      "title": "Hold the Line",
+      "artist": "Toto",
+      "genre": "Classic Rock",
+      "id": "hold-the-line"
+    },
+    {
+      "file": "Ludacris - Get Back.mp3",
+      "title": "Get Back",
+      "artist": "Ludacris",
+      "genre": "Hip-Hop",
+      "id": "get-back"
+    },
+    {
+      "file": "Cosby Sweater - Marcapasos.mp3",
+      "title": "Cosby Sweater",
+      "artist": "Marcapasos",
+      "genre": "Deep House",
+      "id": "cosby-sweater"
+    }
+  ]
+}

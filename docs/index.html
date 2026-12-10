@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RockShiny Studio — Documentation</title>
+  <style>
+    :root {
+      --bg: #0b0d13;
+      --bg2: #111521;
+      --panel: rgba(20, 24, 36, 0.88);
+      --line: rgba(255, 255, 255, 0.08);
+      --text: #e8eaf1;
+      --dim: rgba(232, 234, 241, 0.68);
+      --faint: rgba(232, 234, 241, 0.42);
+      --accent: #f5a524;
+      --accent2: #ffc46b;
+      --green: #46c878;
+      --blue: #6c7cff;
+      --teal: #2bb3a3;
+      --purple: #c266d6;
+      --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font: 15px/1.65 var(--font);
+      background:
+        radial-gradient(ellipse at 78% -10%, rgba(245, 165, 36, 0.14) 0%, transparent 45%),
+        radial-gradient(ellipse at 12% 20%, rgba(108, 124, 255, 0.10) 0%, transparent 45%),
+        var(--bg);
+      min-height: 100vh;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.86em;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #ffd996;
+    }
+    pre {
+      position: relative;
+      margin: 14px 0;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: #080a0f;
+      border: 1px solid var(--line);
+      overflow-x: auto;
+      font: 13px/1.6 var(--mono);
+      color: #d6e4ff;
+    }
+    pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+    .copy-btn {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(255, 255, 255, 0.07); border: 1px solid var(--line);
+      color: var(--dim); border-radius: 7px; padding: 4px 9px;
+      font: 600 11.5px var(--font); cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--accent); color: #1a1206; border-color: transparent; }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+    aside {
+      position: sticky; top: 0; height: 100vh; overflow-y: auto;
+      padding: 26px 20px;
+      border-right: 1px solid var(--line);
+      background: rgba(11, 13, 19, 0.72);
+      backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+    .brand svg { width: 32px; height: 32px; filter: drop-shadow(0 2px 8px rgba(245, 165, 36, 0.4)); }
+    .brand-title { font-weight: 850; font-size: 1.1rem; letter-spacing: -0.02em; line-height: 1.1; }
+    .brand-sub { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--faint); }
+    .nav-group { margin: 18px 0 6px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: var(--faint); }
+    aside nav a {
+      display: block; padding: 6px 10px; border-radius: 8px;
+      color: var(--dim); font-size: 0.88rem; font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+    }
+    aside nav a:hover { background: rgba(255, 255, 255, 0.06); color: #fff; text-decoration: none; }
+    .launch-box {
+      margin-top: 22px; padding: 14px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(245, 165, 36, 0.14), rgba(20, 24, 36, 0.9));
+      border: 1px solid rgba(245, 165, 36, 0.3);
+    }
+    .launch-box p { margin: 0 0 10px; font-size: 0.8rem; color: var(--dim); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 8px 14px; border-radius: 9px; font-weight: 700; font-size: 0.84rem;
+      border: 1px solid var(--line); background: #141824; color: var(--text); cursor: pointer;
+    }
+    .btn:hover { background: #1c2233; text-decoration: none; }
+    .btn-accent { background: var(--accent); color: #1a1206; border-color: transparent; }
+    .btn-accent:hover { background: #ffb83f; }
+
+    main { padding: 38px 48px 80px; min-width: 0; }
+    .hero {
+      padding: 32px 34px; border-radius: 20px;
+      background: linear-gradient(135deg, rgba(245, 165, 36, 0.16), rgba(20, 24, 36, 0.94) 55%);
+      border: 1px solid rgba(245, 165, 36, 0.3);
+      margin-bottom: 34px;
+    }
+    .kicker { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent2); margin-bottom: 6px; }
+    h1 { margin: 0 0 12px; font-size: 2.3rem; font-weight: 850; letter-spacing: -0.03em; line-height: 1.15; }
+    .hero p { margin: 0 0 18px; font-size: 1.04rem; color: var(--dim); max-width: 68ch; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .badge {
+      padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); color: var(--text);
+    }
+    .badge b { color: var(--accent2); }
+    .hero-img {
+      width: 100%; border-radius: 14px; border: 1px solid var(--line);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); margin-top: 18px; display: block;
+    }
+
+    section { margin: 44px 0; scroll-margin-top: 24px; }
+    h2 {
+      font-size: 1.5rem; font-weight: 850; letter-spacing: -0.02em;
+      margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+    }
+    h3 { font-size: 1.08rem; font-weight: 750; margin: 22px 0 8px; color: var(--accent2); }
+    p { margin: 0 0 12px; color: var(--dim); }
+    strong { color: var(--text); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
+    .card {
+      padding: 20px; border-radius: 14px;
+      background: var(--panel); border: 1px solid var(--line);
+    }
+    .card h3 { margin-top: 0; }
+    .card img { width: 100%; border-radius: 10px; border: 1px solid var(--line); margin-bottom: 12px; display: block; }
+    .step-pill {
+      display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+      background: var(--accent); color: #1a1206; font-weight: 850; font-size: 0.82rem; margin-right: 8px;
+    }
+
+    .pipeline {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px;
+      margin: 18px 0;
+    }
+    .pipe-box {
+      padding: 14px; border-radius: 12px;
+      background: var(--panel); border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+    }
+    .pipe-box.b2 { border-top-color: var(--blue); }
+    .pipe-box.b3 { border-top-color: var(--purple); }
+    .pipe-box.b4 { border-top-color: var(--teal); }
+    .pipe-box.b5 { border-top-color: var(--green); }
+    .pipe-box b { display: block; font-size: 0.86rem; margin-bottom: 4px; }
+    .pipe-box span { font-size: 0.78rem; color: var(--dim); line-height: 1.45; display: block; }
+
+    table {
+      width: 100%; border-collapse: collapse; margin: 14px 0;
+      background: var(--panel); border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--line); font-size: 0.88rem;
+    }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: rgba(255, 255, 255, 0.04); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent2); }
+    tr:last-child td { border-bottom: 0; }
+    .callout {
+      padding: 15px 18px; border-radius: 12px; margin: 16px 0;
+      background: rgba(70, 200, 120, 0.09); border: 1px solid rgba(70, 200, 120, 0.28);
+      color: var(--text); font-size: 0.9rem;
+    }
+    .callout b { color: #8fe39f; }
+    footer {
+      margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--line);
+      font-size: 0.82rem; color: var(--faint); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      main { padding: 26px 20px 60px; }
+      .grid-2, .grid-3, .pipeline { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc46b"/><stop offset="1" stop-color="#f08a00"/></linearGradient></defs>
+        <path fill="url(#g)" d="M16 2C9 2 4 5 4 10c0 8 7 17 12 20 5-3 12-12 12-20 0-5-5-8-12-8z"/>
+        <path fill="#1a1206" d="M13 9h6v2h-2v9.3a3 3 0 1 1-2-2.8V11h-2z"/>
+      </svg>
+      <div>
+        <div class="brand-title">RockShiny Studio</div>
+        <div class="brand-sub">Documentation &amp; Guide</div>
+      </div>
+    </div>
+    <nav>
+      <div class="nav-group">Getting Started</div>
+      <a href="#overview">Overview</a>
+      <a href="#quickstart">Quick Start</a>
+      <a href="#workflow">The 4-Step Studio</a>
+      <a href="#dj-mode">Live DJ Mode</a>
+      <div class="nav-group">Audio &amp; AI Engine</div>
+      <a href="#demucs">Demucs v4 Separation</a>
+      <a href="#other-engine">Improved &ldquo;Other&rdquo; Engine</a>
+      <a href="#gold-test">The &minus;140 dB Gold Test</a>
+      <div class="nav-group">Instruments &amp; MIDI</div>
+      <a href="#instruments">Instrument Library (310)</a>
+      <a href="#midi">MIDI Extraction &amp; Hardware</a>
+      <a href="#create">Create DAW &amp; Riffs</a>
+      <div class="nav-group">Developers</div>
+      <a href="#cli">CLI Reference</a>
+      <a href="#api">Python &amp; Shiny API</a>
+      <a href="#formats">File Formats &amp; Tests</a>
+    </nav>
+    <div class="launch-box">
+      <p>Open the live Studio directly from disk or start the local Demucs v4 server with <code>./run.sh</code>.</p>
+      <a class="btn btn-accent" href="../index.html" style="width:100%">Launch RockShiny Studio &rarr;</a>
+    </div>
+  </aside>
+
+  <main>
+    <div class="hero" id="overview">
+      <div class="kicker">RockShiny Studio v0.5 &middot; Standalone Edition</div>
+      <h1>Demucs v4 Stem Separation, Sampler Presets &amp; MIDI Studio</h1>
+      <p>Take any song apart into sample-accurate instrument stems with <strong>Demucs v4</strong>, automatically sub-separate strings, pads, and synth leads out of the <strong>Other</strong> stem, capture playable multi-sampled presets and Standard MIDI files, and arrange tracks directly in your browser.</p>
+      <div class="badges">
+        <span class="badge"><b>Demucs v4</b> htdemucs_ft + htdemucs_6s</span>
+        <span class="badge"><b>310</b> Multi-Sampled Presets</span>
+        <span class="badge"><b>19</b> Demucs-Separated Songs</span>
+        <span class="badge"><b>227</b> Riffs &amp; Loops</span>
+        <span class="badge"><b>&minus;140 dB</b> Exact Stem Sum</span>
+        <span class="badge"><b>SMF</b> MIDI Export &amp; Import</span>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-accent" href="../index.html">Open Studio App</a>
+        <a class="btn" href="#quickstart">Quick Start Commands</a>
+        <a class="btn" href="#other-engine">How Smart &ldquo;Other&rdquo; Works</a>
+      </div>
+      <img class="hero-img" src="studio-components.jpg" alt="RockShiny Studio Components mixer showing stems and notes">
+    </div>
+
+    <section id="quickstart">
+      <h2>Quick Start</h2>
+      <p>RockShiny Studio runs three ways: as a local Python server with Demucs v4 (recommended for separating your own songs), as a Shiny for Python app, or offline directly from <code>index.html</code>.</p>
+      <pre><code># 1. One-time setup (creates Python 3.12 .venv with PyTorch, Demucs v4, Shiny, SciPy)
+./setup.sh
+
+# 2. Launch the web Studio with local Demucs v4 separation (http://127.0.0.1:8765)
+./run.sh
+
+# 3. Verify Python, FFmpeg, and Demucs v4 weights
+./run.sh check
+
+# 4. Launch as a Shiny for Python app (http://127.0.0.1:8000)
+./run.sh app</code></pre>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Local Server (<code>./run.sh</code>)</h3>
+          <p>Full Studio UI plus live background Demucs v4 separation for any MP3, M4A, WAV, FLAC, or Ogg you upload. Results cache by file MD5.</p>
+        </div>
+        <div class="card">
+          <h3>Shiny App (<code>./run.sh app</code>)</h3>
+          <p>Runs the Studio inside a Shiny sidebar frame or embeds cleanly into any larger Shiny app via <code>rockshiny_studio.shiny</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Offline (<code>index.html</code>)</h3>
+          <p>Open <code>index.html</code> directly from disk. Every library song, pre-separated stem, 220+ preset, riff, Create DAW, and single-note preset capture works with no server.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <h2>The 4-Step Studio Workflow</h2>
+      <p>Every feature is organized into four sequential tabs, plus a built-in <strong>Tutorial</strong> page and 12-step interactive spotlight tour accessible from the top bar.</p>
+      <div class="grid-2">
+        <div class="card">
+          <img src="studio-song.jpg" alt="Step 1 Song view">
+          <h3><span class="step-pill">1</span>Song &mdash; Listen, Select &amp; Take Apart</h3>
+          <p>Pick a song from the built-in library or drop any audio file (or <code>.mid</code> file) onto the page. Click the square tile to play/pause, drag across the waveform to loop or capture a single note as a sampler preset, or click <strong>Take it apart</strong> to run Demucs v4.</p>
+        </div>
+        <div class="card">
+          <img src="studio-components.jpg" alt="Step 2 Components view">
+          <h3><span class="step-pill">2</span>Components &mdash; Stems, Smart Other &amp; MIDI</h3>
+          <p>Each separated instrument gets its own stem lane with detected notes or drum hits. Solo (<strong>S</strong>), mute (<strong>M</strong>), toggle <strong>&#9834;</strong> to play the lane with its extracted preset or swap in any library instrument, click <strong>Export MIDI</strong>, or click <strong>Send to Create</strong>.</p>
+        </div>
+        <div class="card">
+          <img src="studio-instruments.jpg" alt="Step 3 Instruments view">
+          <h3><span class="step-pill">3</span>Instruments &mdash; Library &amp; Smart Controls</h3>
+          <p>Browse 220+ multi-sampled presets across 12 families, every instrument extracted from separated songs, and your own browser libraries (IndexedDB). Shape Envelope, Tone, Drive, Chorus, Reverb, and Vibrato with Smart Controls, and play via keyboard, pads, or Web MIDI.</p>
+        </div>
+        <div class="card">
+          <img src="studio-create.jpg" alt="Step 4 Create DAW view">
+          <h3><span class="step-pill">4</span>Create &mdash; Riffs, Piano Roll &amp; Export</h3>
+          <p>Arrange 180+ riffs or separated song lanes on a multi-track timeline. Edit notes in the piano roll (or drum grid), record quantized live MIDI, import <code>.mid</code> files, and export stereo <strong>WAV</strong>, <strong>Standard MIDI (.mid)</strong>, or <strong>Project (.json)</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="dj-mode">
+      <h2>Live DJ Mode</h2>
+      <p>Click <strong>DJ Mode</strong> inside the <strong>Components</strong> tab to transform the stem mixer into a sample-locked live performance deck backed by 8 ms click-free Web Audio gain ramps.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Stem Pads, Macros &amp; Faders</h3>
+          <ul>
+            <li><strong>Live Stem Pads (<code>1</code>&ndash;<code>9</code>):</strong> Tap any pad or press keys <code>1</code>&ndash;<code>9</code> to punch stems in and out live; hold <code>Shift+1</code>&ndash;<code>9</code> for instant solo; press <code>0</code> to drop all stems back in.</li>
+            <li><strong>Performance Macros:</strong> One-click <strong>All Stems</strong>, <strong>Instrumental</strong> (mute vocals), <strong>Acapella</strong> (solo vocals), <strong>Drums Only</strong>, and <strong>No Drums</strong>.</li>
+            <li><strong>Vertical Faders &amp; Live VU Meters:</strong> Smooth per-stem channel faders paired with real-time 60 fps peak meters.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Master FX, Synced Tempo, Loops &amp; Cues</h3>
+          <ul>
+            <li><strong>DJ Sweep Filter:</strong> Single resonant low-pass (<code>&minus;100%</code>) to flat bypass (<code>0%</code>) to high-pass (<code>+100%</code>) master filter sweep.</li>
+            <li><strong>Synced Tempo / Pitch (<code>0.5&times;</code>&ndash;<code>1.5&times;</code>):</strong> Adjusts playback speed across every stem simultaneously on the audio clock with zero drift.</li>
+            <li><strong>Beat-Synced Loops &amp; Hot Cues (<code>Q W E R</code>):</strong> Instant <code>1B / 2B / 4B / 8B</code> bar loops snapped to detected BPM, plus 4 Hot Cue jump pads (click or press <code>Q/W/E/R</code> to set &amp; jump; right-click or <code>&times;</code> to clear).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="demucs">
+      <h2>Demucs v4 Audio Separation Pipeline</h2>
+      <p>RockShiny Studio vendors <strong>Demucs v4</strong> (Hybrid Transformer Demucs, MIT) in <code>vendor/demucs/</code> and loads weights directly from <code>models/demucs/</code> (no internet required once weights are present).</p>
+      <div class="pipeline">
+        <div class="pipe-box">
+          <b>1. htdemucs_ft</b>
+          <span>4 fine-tuned models (one per source) split the mix into clean Drums, Bass, Vocals, and Other.</span>
+        </div>
+        <div class="pipe-box b2">
+          <b>2. htdemucs_6s</b>
+          <span>Wiener-masks <code>ft</code>&rsquo;s Other stem into Guitar, Piano, and residual Other (in <em>best</em> quality; standalone in <em>fast</em>).</span>
+        </div>
+        <div class="pipe-box b3">
+          <b>3. Drum Factorization</b>
+          <span>Onset-gated spectral templates split Drums into Kick, Snare, Hi-hat (open/closed), and Percussion.</span>
+        </div>
+        <div class="pipe-box b4">
+          <b>4. Smart &ldquo;Other&rdquo; Split</b>
+          <span>Harmonic-comb Wiener masks pull Strings, Pads, Synth Leads, and Plucks out of Other into preset-backed lanes.</span>
+        </div>
+        <div class="pipe-box b5">
+          <b>5. Presets &amp; MIDI</b>
+          <span><code>collect.py</code> cuts the cleanest isolated notes into multi-sampled zones; <code>midi_export.py</code> exports SMF tracks.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="other-engine">
+      <h2>Improved &ldquo;Other&rdquo; Category Engine</h2>
+      <p>Standard Demucs models only have dedicated heads for Drums, Bass, Vocals, Guitar, and Piano &mdash; dumping all orchestral strings, synth leads, pads, brass, organs, and ambient effects into a single undifferentiated <strong>Other</strong> stem.</p>
+      <p>RockShiny Studio solves this in <code>decompose.py</code> (<code>_split_other_lanes</code>) and <code>stems.py</code> (<code>split_other</code>):</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Harmonic-Comb Sub-Separation</h3>
+          <p>Runs polyphonic pitch tracking (up to 3 concurrent voices per frame) on Demucs&rsquo; <code>other</code> stem, groups notes by register and articulation (sustained <code>other-pad</code> &ge; 0.7 s, melodic <code>other-lead</code> &ge; C4, short mid <code>other-keys</code>), and partitions the audio with 8192-pt STFT harmonic-comb Wiener masks.</p>
+          <p>Each extracted sub-lane gets automatic timbre classification (<strong>Strings</strong>, <strong>Pad</strong>, <strong>Synth Lead</strong>, <strong>Synth Pluck</strong>, <strong>Synth Keys</strong>), a real multi-sampled preset extracted directly from its audio, and full MIDI export.</p>
+        </div>
+        <div class="card">
+          <h3>Residual Spectral Profiling</h3>
+          <p>Whatever remains unclaimed in <code>other</code> (reverb tails, stereo ambience, noise risers, unpitched textures) stays as the exact residual lane (<code>other = mix &minus; sum(all other lanes)</code>) and receives a live <strong>Spectral Profile</strong>:</p>
+          <ul>
+            <li><strong>Pulled out:</strong> lists every sub-instrument extracted from Other</li>
+            <li><strong>Spectrum bars:</strong> Low (&lt;250 Hz), Mid (250&ndash;2500 Hz), High (&gt;2500 Hz)</li>
+            <li><strong>Texture &amp; Width:</strong> HPSS tonal vs. ambient % and stereo side/mid width</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="gold-test">
+      <h2>The &minus;140 dB Gold Test</h2>
+      <div class="callout">
+        <b>Mathematical Exactness:</b> In Components, click <strong>All components</strong> (which mutes the original and unmutes every lane). The browser plays every non-residual lane alongside the residual <code>other</code> computed live as <code>original + (&minus;1) &times; sum(lanes)</code> on the exact same Web Audio sample clock. Every stem is encoded at MPEG-1 Layer III (32 kHz) so LAME&rsquo;s encoder delay trims to <strong>0 samples</strong> &mdash; verified in Chromium to <strong>&minus;141 dB</strong>.
+      </div>
+    </section>
+
+    <section id="instruments">
+      <h2>Instrument Library &amp; Extracted Presets</h2>
+      <p>Every instrument in the library is stored in <code>rockshiny-preset/2</code> format with multi-sampled MP3 packs (<code>studio/presets/samples/&lt;id&gt;.js</code>) so playback matches the Python reference sampler within 0.05 semitones and 2 dB.</p>
+      <table>
+        <thead>
+          <tr><th>Family</th><th>Highlights &amp; Imported Additions</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Keyboards</strong></td><td>Grand, Bright, Upright, Ballad, Stage, Honky-Tonk, Felt, Electric Grand &amp; Toy Piano (stereo soundboard + 2 velocity layers); Suitcase, Reed &amp; FM Electric Pianos; Clavinet, Wah Clavinet, Harpsichord; Jazz, Rock, Gospel, Combo &amp; Church Organs; Accordion, Bandoneon, Harmonium, Melodica</td></tr>
+          <tr><td><strong>Guitars</strong></td><td>Steel-String, 12-String, Nylon, Clean Electric, Surf, Ambient, Jazz, Muted, Funk, Crunch, Distortion, Overdrive Lead, Fuzz, Metal Guitar, Palm-Muted Chug, Pedal Steel, Banjo, Mandolin, Ukulele</td></tr>
+          <tr><td><strong>Bass</strong></td><td>Finger, Pick, Fretless, Slap, Muted, Upright, Dub, Synth, Sub, Analog, Acid, Reese, 808, FM, Pluck Synth, Growl</td></tr>
+          <tr><td><strong>Strings &amp; Brass</strong></td><td>String Ensemble, Slow, Cinematic, Chamber, Tremolo, Staccato, Pizzicato, Synth Strings, Solo Violin, Viola, Cello, Contrabass, Concert Harp; Trumpet, Muted Trumpet, Flugelhorn, Trombone, French Horn, Tuba, Brass Section, Synth Brass</td></tr>
+          <tr><td><strong>Woodwinds &amp; Mallets</strong></td><td>Flute, Breathy Flute, Piccolo, Clarinet, Oboe, English Horn, Bassoon, Soprano/Alto/Tenor/Baritone Sax, Harmonica, Pan Flute, Recorder, Ocarina, Shakuhachi; Vibraphone, Marimba, Xylophone, Glockenspiel, Celesta, Tubular Bells, Handbells, Kalimba, Music Box, Handpan</td></tr>
+          <tr><td><strong>Synths, FX &amp; Voices</strong></td><td>Saw, Square, Sync, Acid, Sine, Big Lead, Supersaw, Hoover, Warm/Soft/Dark/Glass/Air/PWM/Sweep/Choir Pads, Poly Synth, House Stab, FM Bell, Chiptune, Laser Zap, Noise Sweep; Choir Aah/Ooh, Cathedral, Male, Children&rsquo;s Choir, Synth Voice, Whistle, Scat Doo</td></tr>
+          <tr><td><strong>World &amp; Drums</strong></td><td>Sitar, Koto, Shamisen, Oud, Bouzouki, Balalaika, Lap Steel, Hammered Dulcimer, Zither, Steel Drum, Erhu, Bagpipe, Didgeridoo; 26 Drum Kits (Acoustic, Heavy Rock, Stadium, Vintage 70s, Boom Bap, Funk, Jazz Brushes, Reggae, 808, 707, 909, 80s Drum Machine, Simmons, Trap, Techno, Lo-Fi, Marching) + Latin, Hand &amp; Orchestral Percussion</td></tr>
+          <tr><td><strong>From Songs</strong></td><td>Multi-sampled presets and averaged drum kits automatically cut from every separated song&rsquo;s stems &mdash; including sub-separated Strings, Pads, and Leads from the Other stem.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="midi">
+      <h2>MIDI Extraction, Import &amp; Hardware Controllers</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Song-to-MIDI &amp; File Import</h3>
+          <ul>
+            <li><strong>Components &rarr; Export MIDI:</strong> exports all separated lanes into a Format 1 Standard MIDI File (480 PPQ, detected BPM, GM programs, drums on channel 10).</li>
+            <li><strong>Export lane MIDI:</strong> click any single lane in Components to export just that instrument&rsquo;s notes.</li>
+            <li><strong>Send to Create:</strong> loads separated lanes straight into the Create multi-track editor using the song&rsquo;s own extracted presets.</li>
+            <li><strong>Import <code>.mid</code>:</strong> drop any Standard MIDI File anywhere on the Studio (or use <em>Export &rarr; Import MIDI</em> in Create; try <code>studio/examples/ode-to-joy-demo.mid</code>).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Web MIDI Controllers</h3>
+          <p>Connect any USB/Bluetooth MIDI keyboard in Chrome, Edge, Opera, or Firefox:</p>
+          <table>
+            <thead><tr><th>Message / CC</th><th>Studio Action</th></tr></thead>
+            <tbody>
+              <tr><td>Note On / Off + Velocity</td><td>Plays active instrument or records into armed Create track</td></tr>
+              <tr><td>CC 64 / Pitch Bend</td><td>Sustain pedal &middot; &plusmn;2 semitone pitch bend</td></tr>
+              <tr><td>CC 1 / 7 / 74 / 71</td><td>Vibrato &middot; Volume &middot; Filter cutoff &middot; Resonance</td></tr>
+              <tr><td>CC 73 / 72 / 91 / 93 / 94</td><td>Attack &middot; Release &middot; Reverb &middot; Chorus &middot; Drive</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="create">
+      <h2>Create DAW &amp; Riff Library</h2>
+      <div class="grid-2">
+        <div class="card">
+          <img src="studio-loops.jpg" alt="Riff and piano roll editing">
+          <h3>180+ Built-in &amp; Song Riffs</h3>
+          <p>Browse drum grooves, bass lines, guitar licks, keyboard comping, synth arpeggios, orchestral ostinatos, and riffs extracted automatically from every separated song. Preview in any key on any instrument, or click <strong>+</strong> to drop into your arrangement.</p>
+        </div>
+        <div class="card">
+          <img src="studio-from-songs.jpg" alt="Instruments extracted from songs">
+          <h3>Multi-Track Editing &amp; Export</h3>
+          <p>Drag clips along bars, stretch clip edges to loop, click notes into the piano roll or drum grid, quantize recordings to 1/4&ndash;1/32 grids, save custom patterns as riffs, and render offline stereo WAV or MIDI files.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cli">
+      <h2>CLI Reference &amp; Environment Variables</h2>
+      <pre><code># Launch server / Shiny app
+./run.sh                                          # HTTP server at http://127.0.0.1:8765
+./run.sh serve --port 9000 --no-browser           # Custom port, headless
+./run.sh app --port 8000                          # Shiny for Python app
+
+# Demucs v4 separation, MIDI &amp; preset extraction
+./run.sh decompose SONG.mp3 -o parts/ --presets mylib/ --engine demucs
+./run.sh stems SONG.mp3 -o stems/ --engine demucs
+./run.sh midi SONG.mp3 -o song.mid [--lane bass] [--bpm 120]
+./run.sh preset SONG.mp3 --start 12.3 --end 13.1 --loop -o note.json
+
+# Library management &amp; rebuilding catalogs
+./run.sh build [--only stdlib|songs|riffs] [--song ID] [--engine demucs|dsp|auto] [--jobs 2]
+./run.sh library list | new | export OUT.rspack.json | import PACK.rspack.json
+./run.sh render PRESET.json -o note.wav --midi 64 --gate 1.0
+./run.sh analyze NOTE.wav --pretty
+./run.sh check</code></pre>
+      <table>
+        <thead><tr><th>Environment Variable</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td><code>ROCKSHINY_DEMUCS_QUALITY</code></td><td><code>best</code> (htdemucs_ft + htdemucs_6s) or <code>fast</code> (htdemucs_6s alone)</td></tr>
+          <tr><td><code>ROCKSHINY_DEMUCS_REPO</code></td><td>Custom folder containing Demucs <code>.th</code> weights &amp; <code>.yaml</code> files (default: <code>models/demucs/</code>)</td></tr>
+          <tr><td><code>ROCKSHINY_DEMUCS_DEVICE</code></td><td>Compute device override: <code>cpu</code>, <code>cuda</code>, or <code>mps</code></td></tr>
+          <tr><td><code>ROCKSHINY_STUDIO_ENGINE</code></td><td>Force separation engine: <code>demucs</code> or <code>dsp</code> (numpy fallback)</td></tr>
+          <tr><td><code>ROCKSHINY_STUDIO_CACHE</code></td><td>Custom cache directory for uploaded songs &amp; cached Demucs stems</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="api">
+      <h2>Python &amp; Shiny Module API</h2>
+      <pre><code>from rockshiny_studio import decompose, separate_stems, extract_timbre
+from rockshiny_studio.midi_export import analysis_to_midi, read_midi
+
+# Separate a song with Demucs v4 + Smart Other sub-separation
+analysis = decompose("song.mp3", engine="demucs")
+payload = analysis.write("out/song", presets_dir="out/presets")
+
+# Export separated lanes to a Standard MIDI File
+midi_bytes = analysis_to_midi(payload)
+with open("out/song.mid", "wb") as f:
+    f.write(midi_bytes)</code></pre>
+      <h3>Embedding in Shiny for Python</h3>
+      <pre><code>from shiny import App, ui
+from rockshiny_studio.shiny import studio_sidebar_ui, studio_stage_ui, studio_server, studio_static_assets
+
+app_ui = ui.page_navbar(
+    ui.nav_panel("Studio", ui.layout_sidebar(ui.sidebar(studio_sidebar_ui("studio")), studio_stage_ui("studio"))),
+    title="My App",
+)
+def server(input, output, session):
+    studio = studio_server("studio")
+
+app = App(app_ui, server, static_assets=studio_static_assets())</code></pre>
+    </section>
+
+    <section id="formats">
+      <h2>Data Formats &amp; Test Suite</h2>
+      <table>
+        <thead><tr><th>Format</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>rockshiny-preset/2</code></td><td>Multi-sampled instrument or drum kit JSON with zones, loop points, Smart Controls, and timbre metadata</td></tr>
+          <tr><td><code>rockshiny-analysis/2</code></td><td>Separated song payload: waveform peaks, BPM/downbeat, lanes, note arrays, residual spectral profile, and stem links</td></tr>
+          <tr><td><code>rockshiny-riff/1</code></td><td>Loopable pattern JSON: <code>{bpm, bars, beats, swing, key, preset, notes: [[beat, len, midi, vel]]}</code></td></tr>
+          <tr><td><code>rockshiny-project/1</code></td><td>Multi-track Create DAW song project (tracks, clips, loop range, transpose)</td></tr>
+          <tr><td><code>rockshiny-presetpack/1</code></td><td>Self-contained <code>.rspack.json</code> export containing presets and embedded base64 audio samples</td></tr>
+        </tbody>
+      </table>
+      <pre><code># Full Python unit suite (includes real Demucs v4, Smart Other sub-separation, MIDI &amp; Gold Test)
+.venv/bin/python -m unittest discover -s tests -v
+
+# Browser verification in Chromium (all 220+ presets, -141 dB gold test, MIDI, Create, server)
+.venv/bin/python tests/frontend/check_studio.py
+.venv/bin/python tests/frontend/check_shiny.py</code></pre>
+    </section>
+
+    <footer>
+      <span>RockShiny Studio v0.5 &middot; MIT License &middot; Demucs v4 by Meta Platforms, Inc. (MIT)</span>
+      <span><a href="../index.html">Open App</a> &middot; <a href="#overview">Back to top &uarr;</a></span>
+    </footer>
+  </main>
+</div>
+
+<script>
+  document.querySelectorAll("pre").forEach((pre) => {
+    const btn = document.createElement("button");
+    btn.className = "copy-btn";
+    btn.type = "button";
+    btn.textContent = "Copy";
+    btn.addEventListener("click", async () => {
+      const code = pre.querySelector("code");
+      try {
+        await navigator.clipboard.writeText(code ? code.textContent : pre.textContent);
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy"; }, 1400);
+      } catch (e) { btn.textContent = "Failed"; }
+    });
+    pre.appendChild(btn);
+  });
+</script>
+</body>
+</html>

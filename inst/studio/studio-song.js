@@ -31,6 +31,149 @@
     });
   }
 
+  // ---- Real-time stereo Hann-windowed overlap-add pitch shifter (for Key Lock & Pitch control) ----
+  const PITCH_WORKLET_CODE = `
+    class RSPitchShifterProcessor extends AudioWorkletProcessor {
+      static get parameterDescriptors() {
+        return [{ name: "pitchRatio", defaultValue: 1.0, minValue: 0.4, maxValue: 2.5, automationRate: "k-rate" }];
+      }
+      constructor() {
+        super();
+        this.N = 8192;
+        this.MASK = 8191;
+        this.WIN = 2048;
+        this.bufL = new Float32Array(this.N);
+        this.bufR = new Float32Array(this.N);
+        this.w = 0;
+        this.ph = 0;
+        this.curRatio = 1.0;
+      }
+      process(inputs, outputs, params) {
+        const inp = inputs[0], out = outputs[0];
+        if (!inp || !inp.length || !out || !out.length) return true;
+        const inL = inp[0], inR = inp[1] || inp[0];
+        const outL = out[0], outR = out[1];
+        const target = params.pitchRatio[0];
+        const N = this.N, MASK = this.MASK, WIN = this.WIN;
+        const bufL = this.bufL, bufR = this.bufR;
+        let w = this.w, ph = this.ph, r = this.curRatio;
+        const bypass = Math.abs(target - 1.0) < 0.002 && Math.abs(r - 1.0) < 0.002;
+        const len = inL.length;
+        for (let i = 0; i < len; i++) {
+          const xL = inL[i], xR = inR[i];
+          bufL[w] = xL;
+          bufR[w] = xR;
+          if (bypass) {
+            outL[i] = xL;
+            if (outR) outR[i] = xR;
+          } else {
+            r += (target - r) * 0.0025;
+            ph += (1.0 - r) / WIN;
+            ph -= Math.floor(ph);
+            const p0 = ph;
+            const p1 = ph >= 0.5 ? ph - 0.5 : ph + 0.5;
+            const d0 = p0 * WIN + 2.0;
+            const d1 = p1 * WIN + 2.0;
+            const idx0 = (w - d0 + N) % N;
+            const i0 = idx0 | 0, f0 = idx0 - i0, i0n = (i0 + 1) & MASK;
+            const idx1 = (w - d1 + N) % N;
+            const i1 = idx1 | 0, f1 = idx1 - i1, i1n = (i1 + 1) & MASK;
+            const w0 = 0.5 * (1.0 - Math.cos(6.283185307179586 * p0));
+            const w1 = 1.0 - w0;
+            const s0L = bufL[i0] + (bufL[i0n] - bufL[i0]) * f0;
+            const s1L = bufL[i1] + (bufL[i1n] - bufL[i1]) * f1;
+            outL[i] = s0L * w0 + s1L * w1;
+            if (outR) {
+              const s0R = bufR[i0] + (bufR[i0n] - bufR[i0]) * f0;
+              const s1R = bufR[i1] + (bufR[i1n] - bufR[i1]) * f1;
+              outR[i] = s0R * w0 + s1R * w1;
+            }
+          }
+          w = (w + 1) & MASK;
+        }
+        this.w = w; this.ph = ph; this.curRatio = bypass ? 1.0 : r;
+        return true;
+      }
+    }
+    registerProcessor("rs-pitch-shifter", RSPitchShifterProcessor);
+  `;
+
+  function ensurePitchWorklet(ctx) {
+    if (!ctx || !ctx.audioWorklet || typeof AudioWorkletNode === "undefined" || typeof Blob === "undefined") {
+      return Promise.resolve(false);
+    }
+    if (ctx._rsPitchWorkletReady === true) return Promise.resolve(true);
+    if (ctx._rsPitchWorkletPromise) return ctx._rsPitchWorkletPromise;
+    try {
+      const url = URL.createObjectURL(new Blob([PITCH_WORKLET_CODE], { type: "application/javascript" }));
+      ctx._rsPitchWorkletPromise = ctx.audioWorklet.addModule(url).then(
+        () => { ctx._rsPitchWorkletReady = true; URL.revokeObjectURL(url); return true; },
+        () => { ctx._rsPitchWorkletReady = false; URL.revokeObjectURL(url); return false; }
+      );
+      return ctx._rsPitchWorkletPromise;
+    } catch (e) {
+      ctx._rsPitchWorkletReady = false;
+      return Promise.resolve(false);
+    }
+  }
+
+  function createPitchShifter(ctx, initialRatio) {
+    const ratio = S.clamp(initialRatio || 1.0, 0.4, 2.5);
+    if (ctx._rsPitchWorkletReady === true && typeof AudioWorkletNode !== "undefined") {
+      try {
+        const node = new AudioWorkletNode(ctx, "rs-pitch-shifter", {
+          numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2],
+          parameterData: { pitchRatio: ratio },
+        });
+        const param = node.parameters.get("pitchRatio");
+        return {
+          input: node, output: node,
+          setRatio(v) { param.setValueAtTime(S.clamp(v || 1.0, 0.4, 2.5), ctx.currentTime); },
+          dispose() { try { node.disconnect(); } catch (e) { /* */ } },
+        };
+      } catch (e) { /* fall through to ScriptProcessor fallback */ }
+    }
+    if (typeof ctx.createScriptProcessor === "function") {
+      const N = 8192, MASK = 8191, WIN = 2048;
+      const bufL = new Float32Array(N), bufR = new Float32Array(N);
+      let w = 0, ph = 0, curRatio = ratio, target = ratio;
+      const sp = ctx.createScriptProcessor(1024, 2, 2);
+      sp.onaudioprocess = (ev) => {
+        const inL = ev.inputBuffer.getChannelData(0);
+        const inR = ev.inputBuffer.numberOfChannels > 1 ? ev.inputBuffer.getChannelData(1) : inL;
+        const outL = ev.outputBuffer.getChannelData(0);
+        const outR = ev.outputBuffer.getChannelData(1);
+        const bypass = Math.abs(target - 1.0) < 0.002 && Math.abs(curRatio - 1.0) < 0.002;
+        for (let i = 0; i < inL.length; i++) {
+          const xL = inL[i], xR = inR[i];
+          bufL[w] = xL; bufR[w] = xR;
+          if (bypass) {
+            outL[i] = xL; outR[i] = xR;
+          } else {
+            curRatio += (target - curRatio) * 0.0025;
+            ph += (1.0 - curRatio) / WIN;
+            ph -= Math.floor(ph);
+            const p0 = ph, p1 = ph >= 0.5 ? ph - 0.5 : ph + 0.5;
+            const d0 = p0 * WIN + 2.0, d1 = p1 * WIN + 2.0;
+            const idx0 = (w - d0 + N) % N, i0 = idx0 | 0, f0 = idx0 - i0, i0n = (i0 + 1) & MASK;
+            const idx1 = (w - d1 + N) % N, i1 = idx1 | 0, f1 = idx1 - i1, i1n = (i1 + 1) & MASK;
+            const w0 = 0.5 * (1.0 - Math.cos(6.283185307179586 * p0)), w1 = 1.0 - w0;
+            outL[i] = (bufL[i0] + (bufL[i0n] - bufL[i0]) * f0) * w0 + (bufL[i1] + (bufL[i1n] - bufL[i1]) * f1) * w1;
+            outR[i] = (bufR[i0] + (bufR[i0n] - bufR[i0]) * f0) * w0 + (bufR[i1] + (bufR[i1n] - bufR[i1]) * f1) * w1;
+          }
+          w = (w + 1) & MASK;
+        }
+        if (bypass) curRatio = 1.0;
+      };
+      return {
+        input: sp, output: sp,
+        setRatio(v) { target = S.clamp(v || 1.0, 0.4, 2.5); },
+        dispose() { sp.onaudioprocess = null; try { sp.disconnect(); } catch (e) { /* */ } },
+      };
+    }
+    return null;
+  }
+
   class SongPlayer {
     constructor(engine) {
       this.engine = engine || null;
@@ -41,6 +184,8 @@
       this.listeners = new Set();
       this.loop = null;                           // [start, end] s
       this.rate = 1.0;                            // synced playback rate (0.5..1.5)
+      this.pitchSemitones = 0;                    // independent pitch shift (-12..+12 semitones)
+      this.keyLock = false;                       // true = preserve pitch when changing tempo
       this.filterVal = 0.0;                       // master DJ filter (-1 LP .. 0 flat .. +1 HP)
       this.cues = [null, null, null, null];       // 4 DJ hot cues (seconds)
       this.djLoopBars = 0;                        // active beat-synced loop bars (0 = off)
@@ -63,9 +208,10 @@
       this.lanes.clear();
       this.song = song; this.analysis = analysis || null;
       this.mix = { original: { mute: false, solo: false, volume: this.mix.original.volume } };
-      this.loop = null; this.offset = 0; this.rate = 1.0; this.filterVal = 0.0;
+      this.loop = null; this.offset = 0; this.rate = 1.0; this.pitchSemitones = 0; this.keyLock = false; this.filterVal = 0.0;
       this.cues = [null, null, null, null]; this.djLoopBars = 0;
       this.master.playbackRate = 1.0;
+      if ("preservesPitch" in this.master) this.master.preservesPitch = false;
       this.mode = "stream"; this.buf = null; this.preparing = null; this._lazy = null; this._wantPlay = false;
       for (const ln of (analysis || {}).lanes || []) {
         this.lanes.set(ln.id, { lane: ln, mute: true, solo: false, volume: 1, byPreset: false, hasAudio: !!(ln.audio || ln.residual), residual: !!ln.residual });
@@ -122,6 +268,7 @@
       const song = this.song, an = this.analysis, tok = this.token;
       if (!song || !an || !this.hasStems || !this.engine) return Promise.resolve(false);
       const ctx = this.engine.ensure();
+      ensurePitchWorklet(ctx);
       const say = (i, n) => { this._emit("prepare", { done: i, total: n }); if (progress) progress(i, n); };
       this.preparing = (async () => {
         const withAudio = an.lanes.filter((l) => l.audio);
@@ -231,18 +378,34 @@
       }
       if (this.scheduler) this.scheduler.setLanes([...this.lanes.values()].filter((l) => l.byPreset && this._audible(l)));
     }
+    /** Effective pitch shifter ratio on the master bus (1.0 = bypassed). */
+    _effectivePitchShift(rate, pitchSt, keyLock) {
+      const r = rate != null ? rate : this.rate;
+      const st = pitchSt != null ? pitchSt : this.pitchSemitones;
+      const kl = keyLock != null ? keyLock : this.keyLock;
+      const userRatio = Math.pow(2, st / 12);
+      return kl ? userRatio / r : userRatio;
+    }
     /** The graph of the mix in a context (live or offline): sources started at `when`, from t (s). */
     _graph(ctx, dest, t, when, gains, loop, opts) {
       opts = opts || {};
       const g = gains || this.gains();
       const rate = opts.rate != null ? opts.rate : this.rate;
       const fval = opts.filterVal != null ? opts.filterVal : this.filterVal;
-      let target = dest, djFilter = null;
+      const shiftRatio = this._effectivePitchShift(rate, opts.pitchSemitones, opts.keyLock);
+      let target = dest, djFilter = null, pitchNode = null;
       if (opts.live || Math.abs(fval) >= 0.02) {
         djFilter = ctx.createBiquadFilter();
         this._setFilterNode(djFilter, fval, ctx.currentTime, true);
         djFilter.connect(dest);
         target = djFilter;
+      }
+      if (opts.live) {
+        pitchNode = createPitchShifter(ctx, shiftRatio);
+        if (pitchNode) {
+          pitchNode.output.connect(target);
+          target = pitchNode.input;
+        }
       }
       const mk = (buf, gain) => {
         const src = ctx.createBufferSource();
@@ -253,7 +416,7 @@
         src.connect(gn); gn.connect(target);
         return { src, gain: gn };
       };
-      const nodes = { ctx, loop, djFilter, original: mk(this.buf.original, g.original), lanes: new Map() };
+      const nodes = { ctx, loop, djFilter, pitchNode, original: mk(this.buf.original, g.original), lanes: new Map() };
       nodes.minus = ctx.createGain(); nodes.minus.gain.value = g.minus; nodes.minus.connect(target);
       for (const [id, buf] of this.buf.lanes) {
         const n = mk(buf, g.lanes[id] || 0);
@@ -285,6 +448,12 @@
         set(node.Q, 1.0 + Math.abs(val) * 2.5);
       }
     }
+    _syncPitchNode() {
+      if (this.nodes && this.nodes.pitchNode) {
+        this.nodes.pitchNode.setRatio(this._effectivePitchShift());
+      }
+      if ("preservesPitch" in this.master) this.master.preservesPitch = !!this.keyLock;
+    }
     /** Synced tempo / speed across every stem (0.5..1.5, 1.0 = original). */
     setRate(r) {
       r = S.clamp(+r || 1, 0.5, 1.5);
@@ -298,7 +467,20 @@
         this.rate = r;
       }
       this.master.playbackRate = r;
-      this._emit("dj", { rate: r });
+      this._syncPitchNode();
+      this._emit("dj", { rate: r, keyLock: this.keyLock, pitch: this.pitchSemitones });
+    }
+    /** Toggle Key Lock (keep pitch constant when changing tempo). */
+    setKeyLock(on) {
+      this.keyLock = !!on;
+      this._syncPitchNode();
+      this._emit("dj", { keyLock: this.keyLock, rate: this.rate, pitch: this.pitchSemitones });
+    }
+    /** Independent master pitch shift in semitones (-12..+12). */
+    setPitch(semitones) {
+      this.pitchSemitones = S.clamp(Math.round((+semitones || 0) * 2) / 2, -12, 12);
+      this._syncPitchNode();
+      this._emit("dj", { pitch: this.pitchSemitones, keyLock: this.keyLock, rate: this.rate });
     }
     /** Master DJ sweep filter: -1 (low-pass) .. 0 (flat) .. +1 (high-pass). */
     setFilter(val) {
@@ -366,6 +548,7 @@
     _start(t) {
       this._stop(true);
       const ctx = this.engine.ensure();
+      ensurePitchWorklet(ctx);
       this.out = this.out || (typeof this.engine.songBus === "function" ? this.engine.songBus() : (this.engine.song || this.engine.master || ctx.destination));
       const when = ctx.currentTime + 0.03;
       this.nodes = this._graph(ctx, this.out, t, when, null, this.loop && this.loop[1] > this.loop[0] ? this.loop.slice() : null, { live: true });
@@ -386,6 +569,7 @@
       setTimeout(() => {
         for (const x of n.all) try { x.gain.disconnect(); } catch (e) { /* */ }
         try { n.minus.disconnect(); } catch (e) { /* */ }
+        if (n.pitchNode) try { n.pitchNode.dispose(); } catch (e) { /* */ }
         if (n.djFilter) try { n.djFilter.disconnect(); } catch (e) { /* */ }
       }, 80);
     }

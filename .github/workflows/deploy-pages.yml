@@ -29,9 +29,9 @@ jobs:
       - name: Install Python build dependency
         run: python -m pip install --no-cache-dir numpy
 
-      - name: Stage static site (open songs, presets, riffs, docs)
+      - name: Stage static site (DJ demos + open songs, all presets, riffs, docs)
         run: |
-          python tools/build_npm_pkg.py --out dist-pages
+          python tools/build_npm_pkg.py --manifest npm/pages-songs.json --out dist-pages --keep-all-presets
           rm -rf dist-pages/bin dist-pages/package.json dist-pages/index.js dist-pages/index.d.ts dist-pages/.npmrc dist-pages/README.md
           cp -R docs dist-pages/docs
           touch dist-pages/.nojekyll

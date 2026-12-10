@@ -427,6 +427,13 @@
         const meta = h("span", "rss-song-meta", row);
         h("b", null, meta, s.title);
         h("span", null, meta, [s.artist, s.genre, s.duration ? S.fmtTime(s.duration).replace(/\.\d$/, "") : null].filter(Boolean).join(" \u00b7 "));
+        const isDjDemo = !!(S.DJ_DEMOS && S.DJ_DEMOS[s.id]);
+        if (isDjDemo && (s.analysis || s.analysisData)) {
+          const djb = h("button", "rss-badge rss-badge-dj", row, "DJ Demo");
+          djb.type = "button";
+          djb.title = "Open straight in DJ Mode with the interactive DJ Highway";
+          djb.addEventListener("click", (e) => { e.stopPropagation(); this.openSongInDjMode(s.id); });
+        }
         const badge = h("span", "rss-badge" + (s.analysis || s.analysisData ? " is-on" : ""), row, s.analysis || s.analysisData ? "taken apart" : s.local ? "yours" : "");
         if (!badge.textContent) badge.remove();
         row.addEventListener("click", () => this.openSong(s.id));
@@ -441,6 +448,19 @@
       if (this.song && this.song.id === id) { this.player.toggle(); return; }
       await this.openSong(id, true);
       this.player.play();
+    }
+    /** Open a song straight into Components -> DJ Mode with the DJ Highway ready. */
+    async openSongInDjMode(id) {
+      this.engine.ensure();
+      this.saveSettings({ toured: true });
+      if (this.tour && this.tour.stop) this.tour.stop();
+      await this.openSong(id, true);
+      this.showTab("parts");
+      this.toggleDjMode(true);
+      await this.prepareStems();
+      this.listenAllLanes();
+      this.updateDjDeck();
+      if (!this.player.playing) this.player.play();
     }
     updateSongTiles() {
       const pg = this.pages.song;
@@ -632,7 +652,7 @@
       pg.songName = h("span", "rss-parts-song", tr, "");
       pg.abOrig = this.btn(tr, "Original", "wave", () => this.listenOriginal(), "The song as recorded (every lane muted)", "rss-small rss-ab");
       pg.abAll = this.btn(tr, "All components", "parts", () => this.listenAllLanes(), "Every lane together, the original muted: they add up to the song", "rss-small rss-ab");
-      pg.djBtn = this.btn(tr, "DJ Mode", "spark", () => this.toggleDjMode(), "Live DJ performance deck: pads (1\u20139), macros, DJ filter, synced tempo, beat loops & hot cues (Q W E R)", "rss-small rss-dj-btn");
+      pg.djBtn = this.btn(tr, "DJ Mode", "spark", () => this.toggleDjMode(), "Live DJ performance deck: DJ Highway (24 styles), mnemonic keys + O (Other), macros, filter, tempo, key lock & pitch", "rss-small rss-dj-btn");
       pg.exportMidi = this.btn(tr, "Export MIDI", "midi", () => this.exportAnalysisMidi(), "Download all separated instrument lanes as a Standard MIDI File (.mid)", "rss-small");
       pg.toCreate = this.btn(tr, "Send to Create", "create", () => this.sendAnalysisToCreate(), "Open the separated lanes as editable MIDI tracks in Create", "rss-small");
       pg.stemState = h("span", "rss-stem-state", tr, "");
@@ -713,7 +733,211 @@
       }
       requestAnimationFrame(() => this.redraw());
     }
-    djMacro(kind) {
+    setDjStyle(styleId) {
+      this.djStyle = styleId || "signature";
+      this.djDemo = S.djDemoFor ? S.djDemoFor(this.song, this.analysis, this.djStyle) : null;
+      this.djHits = new Map();
+      this.djAutoDone = new Set();
+      this.djStreak = 0;
+      this.djLastTime = this.player ? this.player.time : 0;
+      if (this.djEls && this.djEls.styleSel) this.djEls.styleSel.value = this.djStyle;
+      if (this.djEls && this.djEls.styleDesc && this.djDemo) this.djEls.styleDesc.textContent = this.djDemo.styleDesc || "";
+      this.updateDjDeck();
+      this.drawParts();
+    }
+    shuffleDjStyle() {
+      const list = S.DJ_STYLES || [];
+      if (list.length < 2) return;
+      const others = list.filter((s) => s.id !== this.djStyle);
+      const pick = others[Math.floor(Math.random() * others.length)];
+      this.setDjStyle(pick.id);
+      this.toast(`DJ Style: ${pick.name} (${pick.group})`, "info", 2400);
+    }
+    toggleDjAuto(on) {
+      this.djAuto = on == null ? !this.djAuto : !!on;
+      if (this.djAuto) {
+        this.djAutoDone = new Set();
+        const t = this.player ? this.player.time : 0;
+        if (this.djDemo) {
+          this.djDemo.cues.forEach((c, i) => { if (c.t < t - 0.2) this.djAutoDone.add(i); });
+        }
+      }
+      if (this.djEls && this.djEls.autoBtn) {
+        this.djEls.autoBtn.classList.toggle("is-on", this.djAuto);
+        this.djEls.autoBtn.innerHTML = this.djAuto ? "\u26a1 Auto-DJ: ON <kbd>F</kbd>" : "Play Along <kbd>F</kbd>";
+      }
+      this.toast(this.djAuto ? "Auto-DJ ON: watch & hear the routine live!" : "Play Along mode: hit the keys on the DJ Highway!", "info", 2200);
+    }
+    jumpNextDjCue() {
+      if (!this.djDemo || !this.djDemo.cues.length) return;
+      const t = this.player.time;
+      const next = this.djDemo.cues.find((c) => c.t > t + 0.6) || this.djDemo.cues[0];
+      const target = Math.max(0, next.t - 2.2);
+      this.engine.ensure();
+      this.player.seek(target);
+      if (!this.player.playing) this.player.play();
+    }
+    _recordDjAction(kind, detail) {
+      if (!this.djMode || !this.djDemo || !this.djDemo.cues.length || this.djAuto) return;
+      const t = this.player.time;
+      const cues = this.djDemo.cues;
+      for (let i = 0; i < cues.length; i++) {
+        if (this.djHits.has(i)) continue;
+        const c = cues[i];
+        if (t < c.t - 2.0 || t > c.t + 2.6) continue;
+        let match = false;
+        if ((c.kind === "mute" || c.kind === "unmute") && kind === "lane" && detail === c.lane) match = true;
+        else if (c.kind === "macro" && kind === "macro" && detail === c.macro) match = true;
+        else if (c.kind === "drop" && ((kind === "macro" && detail === "all") || (kind === "filter" && Math.abs(detail || 0) < 0.08))) match = true;
+        else if (c.kind === "filter" && kind === "filter") {
+          if (c.filter < -0.05 && detail < -0.1) match = true;
+          else if (c.filter > 0.05 && detail > 0.1) match = true;
+          else if (Math.abs(c.filter || 0) <= 0.05 && Math.abs(detail || 0) < 0.08) match = true;
+        } else if (c.kind === "tempo" && (kind === "tempo" || kind === "keylock")) match = true;
+        else if (c.kind === "pitch" && kind === "pitch") match = true;
+        else if (c.kind === "loop" && kind === "loop") match = true;
+        else if (c.kind === "cue" && kind === "cue") match = true;
+        if (match) {
+          this.djHits.set(i, "hit");
+          this.djStreak = (this.djStreak || 0) + 1;
+          this.djFlashUntil = performance.now() + 700;
+          this._updateDjDemoHud(t);
+          break;
+        }
+      }
+    }
+    _executeDjCue(c, idx) {
+      if (!c || !this.analysis) return;
+      const P = this.player;
+      if (c.kind === "mute" && c.lane && P.lanes.has(c.lane)) {
+        P.soloOnly(null);
+        P.setLane("original", { mute: true });
+        P.setLane(c.lane, { mute: true, byPreset: false });
+      } else if (c.kind === "unmute" && c.lane && P.lanes.has(c.lane)) {
+        P.soloOnly(null);
+        P.setLane("original", { mute: true });
+        P.setLane(c.lane, { mute: false, byPreset: false });
+      } else if (c.kind === "macro" && c.macro) {
+        this.djMacro(c.macro, true);
+      } else if (c.kind === "drop") {
+        this.djMacro(c.macro || "all", true);
+        if (c.filter != null) P.setFilter(c.filter);
+      } else if (c.kind === "filter" && c.filter != null) {
+        P.setFilter(c.filter);
+      } else if (c.kind === "tempo") {
+        if (c.keyLock != null) P.setKeyLock(c.keyLock);
+        if (c.rate != null) P.setRate(c.rate);
+      } else if (c.kind === "pitch" && c.pitch != null) {
+        P.setPitch(c.pitch);
+      } else if (c.kind === "loop") {
+        P.setBeatLoop(c.loopBars || 0);
+      } else if (c.kind === "cue" && c.cueIdx != null) {
+        if (P.cues[c.cueIdx] == null) P.triggerCue(c.cueIdx);
+      }
+      this.djHits.set(idx, "auto");
+      this.updateMixer();
+      this.updateDjDeck();
+    }
+    _tickDjDemo(t) {
+      if (!this.djMode || !this.djDemo) return;
+      if (this.djLastTime != null && t < this.djLastTime - 0.8) {
+        // User sought backwards: re-arm cues after the new seek time
+        this.djDemo.cues.forEach((c, i) => {
+          if (c.t >= t - 0.1) { this.djAutoDone.delete(i); this.djHits.delete(i); }
+        });
+      }
+      this.djLastTime = t;
+      if (this.djAuto && this.player.playing) {
+        const cues = this.djDemo.cues;
+        for (let i = 0; i < cues.length; i++) {
+          const c = cues[i];
+          if (!this.djAutoDone.has(i) && t >= c.t && t < c.t + 1.5) {
+            this.djAutoDone.add(i);
+            this._executeDjCue(c, i);
+          }
+        }
+      }
+      this._updateDjDemoHud(t);
+    }
+    _updateDjDemoHud(t) {
+      const d = this.djEls;
+      if (!d || !this.djDemo || !d.promptBox) return;
+      const cues = this.djDemo.cues || [];
+      let cur = null, curIdx = -1, next = null;
+      for (let i = 0; i < cues.length; i++) {
+        const c = cues[i];
+        if (t >= c.t - 2.4 && t <= (c.end ? Math.max(c.t + 2.0, c.end) : c.t + 2.2)) {
+          cur = c; curIdx = i;
+        }
+        if (!next && c.t > t + 0.15 && i !== curIdx) next = c;
+      }
+      if (!cur) {
+        cur = cues.find((c) => c.t > t) || cues[cues.length - 1] || null;
+        curIdx = cur ? cues.indexOf(cur) : -1;
+        next = (curIdx >= 0 && curIdx + 1 < cues.length) ? cues[curIdx + 1] : null;
+      }
+
+      // Highlight active target pad / macro / control
+      for (const [, el] of d.strips) el.pad.classList.remove("is-cue-target");
+      for (const [, b] of Object.entries(d.macroBtns)) b.classList.remove("is-cue-target");
+      [d.fBox, d.tBox, d.pBox, d.lBox, d.cBox].forEach((b) => b && b.classList.remove("is-cue-target"));
+
+      const hitState = curIdx >= 0 ? this.djHits.get(curIdx) : null;
+      const dt = cur ? cur.t - t : 99;
+      const isNow = cur && dt <= 0.65 && dt >= -1.8;
+      const isSoon = cur && dt > 0.65 && dt <= 3.0;
+
+      if (cur && (isNow || isSoon)) {
+        if ((cur.kind === "mute" || cur.kind === "unmute") && cur.lane && d.strips.has(cur.lane)) {
+          d.strips.get(cur.lane).pad.classList.add("is-cue-target");
+        } else if ((cur.kind === "macro" || cur.kind === "drop") && d.macroBtns[cur.macro || "all"]) {
+          d.macroBtns[cur.macro || "all"].classList.add("is-cue-target");
+          if (cur.filter != null && d.fBox) d.fBox.classList.add("is-cue-target");
+        } else if (cur.kind === "filter" && d.fBox) d.fBox.classList.add("is-cue-target");
+        else if (cur.kind === "tempo" && d.tBox) d.tBox.classList.add("is-cue-target");
+        else if (cur.kind === "pitch" && d.pBox) d.pBox.classList.add("is-cue-target");
+        else if (cur.kind === "loop" && d.lBox) d.lBox.classList.add("is-cue-target");
+        else if (cur.kind === "cue" && d.cBox) d.cBox.classList.add("is-cue-target");
+      }
+
+      const col = hitState === "hit" ? "#46c878" : hitState === "auto" ? "#45d4ff" : ((cur && cur.color) || "#f5a524");
+      d.promptBox.style.setProperty("--pc", col);
+      d.promptBox.classList.toggle("is-now", !!(isNow && !hitState));
+      d.promptBox.classList.toggle("is-hit", hitState === "hit" || (this.djFlashUntil && performance.now() < this.djFlashUntil));
+
+      if (cur) {
+        d.promptKey.textContent = cur.key || "0";
+        let status = dt > 0.65 ? `IN ${dt.toFixed(1)}s` : "NOW!";
+        if (hitState === "hit") status = "\u2713 HIT!";
+        else if (hitState === "auto") status = "\u26a1 AUTO-DJ";
+        d.promptTag.textContent = `${status} \u00b7 ${cur.badge}`;
+        d.promptText.textContent = cur.text;
+        const pct = dt > 0 ? clamp(1 - dt / 4.0, 0.04, 1) : 1;
+        d.promptBar.style.width = Math.round(pct * 100) + "%";
+      } else {
+        d.promptKey.textContent = "\u266b";
+        d.promptTag.textContent = "FREESTYLE";
+        d.promptText.textContent = "Mix freely with stem keys, O (Other), macros, filter [, ], \\, tempo & pitch!";
+        d.promptBar.style.width = "100%";
+      }
+
+      const lyric = S.djLyricAt ? S.djLyricAt(this.djDemo, t) : "";
+      d.promptLyric.textContent = lyric ? `\u266a \u201c${lyric}\u201d` : (this.djDemo.styleDesc || "");
+
+      if (next) {
+        const ndt = Math.max(0, next.t - t);
+        d.promptNext.innerHTML = `<small>NEXT IN ${ndt.toFixed(1)}s</small><b><kbd>${S.esc(next.key || "?")}</kbd> ${S.esc(next.badge)}</b>`;
+      } else {
+        d.promptNext.innerHTML = `<small>FINALE</small><b>Ride the outro!</b>`;
+      }
+
+      const hitCount = [...this.djHits.values()].filter((v) => v === "hit").length;
+      const autoCount = [...this.djHits.values()].filter((v) => v === "auto").length;
+      d.scoreEl.textContent = this.djAuto
+        ? `\u26a1 Auto ${autoCount}/${cues.length}`
+        : `Hits ${hitCount}/${cues.length} \u00b7 \u00d7${this.djStreak || 0}`;
+    }
+    djMacro(kind, silentDemo) {
       if (!this.analysis) return;
       const P = this.player;
       const isDrum = (l) => l.lane.kind === "hits" || ["kick", "snare", "hat", "percussion"].includes(l.lane.id);
@@ -737,6 +961,7 @@
       } else if (kind === "nodrums") {
         for (const [id, l] of P.lanes) P.setLane(id, { mute: isDrum(l), byPreset: false });
       }
+      if (!silentDemo) this._recordDjAction("macro", kind);
       this.updateMixer();
       this.updateDjDeck();
     }
@@ -759,6 +984,7 @@
           this.toggleMute(id);
         }
       }
+      this._recordDjAction("lane", id);
       this.updateMixer();
       this.updateDjDeck();
     }
@@ -770,6 +996,88 @@
       if (!a || !a.lanes.length) return;
       const deck = pg.djDeck;
 
+      this.djKeyMap = S.djKeysFor ? S.djKeysFor(a.lanes) : { byLaneId: new Map(), byCode: new Map() };
+      this.djStyle = this.djStyle || "signature";
+      this.djDemo = S.djDemoFor ? S.djDemoFor(this.song, a, this.djStyle) : null;
+      this.djHits = new Map();
+      this.djAutoDone = new Set();
+      this.djStreak = 0;
+      this.djLastTime = this.player ? this.player.time : 0;
+
+      // ---- 1. DJ Highway & Instruction Rectangle ----------------------------------------------------
+      const demoWrap = h("div", "rss-dj-demo", deck);
+      const demoBar = h("div", "rss-dj-demo-bar", demoWrap);
+      h("span", "rss-dj-label rss-dj-highway-tag", demoBar, "DJ HIGHWAY");
+
+      const styleSel = h("select", "rss-dj-select", demoBar);
+      styleSel.setAttribute("aria-label", "DJ Style or Approach");
+      const groups = new Map();
+      (S.DJ_STYLES || []).forEach((st) => {
+        if (!groups.has(st.group)) groups.set(st.group, []);
+        groups.get(st.group).push(st);
+      });
+      for (const [grp, items] of groups) {
+        const og = h("optgroup", null, styleSel);
+        og.label = grp;
+        items.forEach((st, idx) => {
+          const opt = h("option", null, og, `${st.name}`);
+          opt.value = st.id;
+          if (st.id === this.djStyle) opt.selected = true;
+        });
+      }
+      styleSel.addEventListener("change", () => this.setDjStyle(styleSel.value));
+
+      const shufBtn = h("button", "rss-dj-mini rss-dj-shuf", demoBar, "Shuffle");
+      shufBtn.type = "button"; shufBtn.title = "Pick a random DJ style from the 24 approaches";
+      shufBtn.addEventListener("click", () => this.shuffleDjStyle());
+
+      // Featured DJ Demo song switcher (shows any featured tracks available in the loaded catalog)
+      const featuredAvail = (this.songs || []).filter((s) => S.DJ_DEMOS && S.DJ_DEMOS[s.id]);
+      if (featuredAvail.length) {
+        const songSel = h("select", "rss-dj-select rss-dj-songsel", demoBar);
+        songSel.setAttribute("aria-label", "Featured DJ Demo Song");
+        const curIsFeat = this.song && S.DJ_DEMOS && S.DJ_DEMOS[this.song.id];
+        if (!curIsFeat) {
+          const curOpt = h("option", null, songSel, `Song: ${(this.song && this.song.title) || "Current"}`);
+          curOpt.value = ""; curOpt.selected = true;
+        }
+        featuredAvail.forEach((s) => {
+          const opt = h("option", null, songSel, `DJ Demo: ${s.title}`);
+          opt.value = s.id;
+          if (this.song && this.song.id === s.id) opt.selected = true;
+        });
+        songSel.addEventListener("change", () => { if (songSel.value) this.openSongInDjMode(songSel.value); });
+      }
+
+      const autoBtn = h("button", "rss-dj-mini rss-dj-auto" + (this.djAuto ? " is-on" : ""), demoBar);
+      autoBtn.type = "button";
+      autoBtn.innerHTML = this.djAuto ? "\u26a1 Auto-DJ: ON <kbd>F</kbd>" : "Play Along <kbd>F</kbd>";
+      autoBtn.title = "Toggle Play Along (you hit the keys) vs Auto-DJ (watch & hear the routine live)";
+      autoBtn.addEventListener("click", () => this.toggleDjAuto());
+
+      const nextBtn = h("button", "rss-dj-mini", demoBar, "Next Cue \u23ed");
+      nextBtn.type = "button"; nextBtn.title = "Jump straight to 2 seconds before the next DJ cue";
+      nextBtn.addEventListener("click", () => this.jumpNextDjCue());
+
+      const scoreEl = h("span", "rss-dj-score", demoBar, "Hits 0/0 \u00b7 \u00d70");
+
+      // Big Active Instruction Rectangle
+      const promptBox = h("div", "rss-dj-prompt", demoWrap);
+      const promptKey = h("div", "rss-dj-prompt-key", promptBox, "0");
+      const promptMid = h("div", "rss-dj-prompt-mid", promptBox);
+      const promptTag = h("div", "rss-dj-prompt-tag", promptMid, "GET READY");
+      const promptText = h("div", "rss-dj-prompt-text", promptMid, "Press Space to start the DJ Demo!");
+      const promptLyric = h("div", "rss-dj-prompt-lyric", promptMid, "");
+      const promptNext = h("div", "rss-dj-prompt-next", promptBox);
+      const promptBarWrap = h("div", "rss-dj-prompt-bar", promptBox);
+      const promptBar = h("i", null, promptBarWrap);
+
+      // Scrolling DJ Highway Canvas
+      const hwWrap = h("div", "rss-dj-highway-wrap", demoWrap);
+      const djHighway = h("canvas", "rss-dj-highway", hwWrap);
+      djHighway.title = "DJ Cue Highway — cues scroll toward the golden NOW line";
+
+      // ---- 2. Waveform Overview ---------------------------------------------------------------------
       const waveWrap = h("div", "rss-dj-wave-wrap", deck);
       const djWave = h("canvas", "rss-dj-wave", waveWrap);
       djWave.addEventListener("pointerdown", (e) => {
@@ -777,58 +1085,83 @@
         this.player.seek(((e.clientX - r.left) / r.width) * (this.player.duration || 0));
       });
 
+      // ---- 3. Macros Bar (with dedicated keyboard shortcuts) ----------------------------------------
       const macros = h("div", "rss-dj-macros", deck);
       h("span", "rss-dj-label", macros, "MACROS");
       const macroBtns = {};
-      [["all", "All Stems", "0"], ["instrumental", "Instrumental", ""], ["acapella", "Acapella", ""],
-       ["drums", "Drums Only", ""], ["nodrums", "No Drums", ""]].forEach(([k, lbl, hk]) => {
+      [["all", "All Stems", "0"], ["instrumental", "Instrumental", "X"], ["acapella", "Acapella", "A"],
+       ["drums", "Drums Only", "D"], ["nodrums", "No Drums", "N"]].forEach(([k, lbl, hk]) => {
         const b = h("button", "rss-btn rss-small rss-dj-macro", macros);
         b.type = "button"; b.dataset.macro = k;
         b.innerHTML = `<span>${lbl}</span>` + (hk ? `<kbd>${hk}</kbd>` : "");
         b.addEventListener("click", () => this.djMacro(k));
         macroBtns[k] = b;
       });
+      const styleDesc = h("span", "rss-dj-styledesc", macros, (this.djDemo && this.djDemo.styleDesc) || "");
 
+      // ---- 4. Performance Controls: DJ Filter, Tempo + Key Lock, Pitch, Beat Loop, Hot Cues ---------
       const ctrl = h("div", "rss-dj-controls", deck);
 
       const fBox = h("div", "rss-dj-mod", ctrl);
       const fHead = h("div", "rss-dj-mod-head", fBox);
       h("b", null, fHead, "DJ Filter");
       const fVal = h("span", "rss-dj-val", fHead, "Flat");
-      const fReset = h("button", "rss-dj-mini", fHead, "Reset"); fReset.type = "button";
+      const fReset = h("button", "rss-dj-mini", fHead, "Flat \\"); fReset.type = "button";
       const fRange = h("input", "rss-dj-slider rss-dj-filter", fBox);
       fRange.type = "range"; fRange.min = -1; fRange.max = 1; fRange.step = 0.01; fRange.value = this.player.filterVal || 0;
       fRange.setAttribute("aria-label", "Master DJ Filter");
-      fRange.addEventListener("input", () => this.player.setFilter(+fRange.value));
-      fRange.addEventListener("dblclick", () => this.player.setFilter(0));
-      fReset.addEventListener("click", () => this.player.setFilter(0));
+      fRange.addEventListener("input", () => { this.player.setFilter(+fRange.value); this._recordDjAction("filter", +fRange.value); });
+      fRange.addEventListener("dblclick", () => { this.player.setFilter(0); this._recordDjAction("filter", 0); });
+      fReset.addEventListener("click", () => { this.player.setFilter(0); this._recordDjAction("filter", 0); });
       const fScale = h("div", "rss-dj-scale", fBox);
-      h("span", null, fScale, "LPF"); h("span", null, fScale, "Flat"); h("span", null, fScale, "HPF");
+      h("span", null, fScale, "[ LPF"); h("span", null, fScale, "\\ Flat"); h("span", null, fScale, "HPF ]");
 
       const tBox = h("div", "rss-dj-mod", ctrl);
       const tHead = h("div", "rss-dj-mod-head", tBox);
-      h("b", null, tHead, "Tempo / Pitch");
+      h("b", null, tHead, "Tempo");
       const tVal = h("span", "rss-dj-val", tHead, "1.00\u00d7");
-      const tReset = h("button", "rss-dj-mini", tHead, "1.0\u00d7"); tReset.type = "button";
+      const klBtn = h("button", "rss-dj-mini rss-dj-keylock", tHead, "Lock L");
+      klBtn.type = "button"; klBtn.title = "Keep original pitch constant while changing Tempo (L)";
+      klBtn.addEventListener("click", () => { this.player.setKeyLock(!this.player.keyLock); this._recordDjAction("keylock", this.player.keyLock); });
+      const tReset = h("button", "rss-dj-mini", tHead, "1\u00d7"); tReset.type = "button";
       const tRange = h("input", "rss-dj-slider rss-dj-tempo", tBox);
       tRange.type = "range"; tRange.min = 0.5; tRange.max = 1.5; tRange.step = 0.01; tRange.value = this.player.rate || 1;
       tRange.setAttribute("aria-label", "Synced Tempo");
-      tRange.addEventListener("input", () => this.player.setRate(+tRange.value));
-      tRange.addEventListener("dblclick", () => this.player.setRate(1));
-      tReset.addEventListener("click", () => this.player.setRate(1));
+      tRange.addEventListener("input", () => { this.player.setRate(+tRange.value); this._recordDjAction("tempo", +tRange.value); });
+      tRange.addEventListener("dblclick", () => { this.player.setRate(1); this._recordDjAction("tempo", 1); });
+      tReset.addEventListener("click", () => { this.player.setRate(1); this._recordDjAction("tempo", 1); });
       const tScale = h("div", "rss-dj-scale", tBox);
-      h("span", null, tScale, "0.5\u00d7"); h("span", null, tScale, `${Math.round((a.tempo && a.tempo.bpm) || 120)} BPM`); h("span", null, tScale, "1.5\u00d7");
+      h("span", null, tScale, "- 0.5\u00d7"); h("span", null, tScale, `${Math.round((a.tempo && a.tempo.bpm) || 120)} BPM`); h("span", null, tScale, "1.5\u00d7 =");
+
+      const pBox = h("div", "rss-dj-mod", ctrl);
+      const pHead = h("div", "rss-dj-mod-head", pBox);
+      h("b", null, pHead, "Pitch");
+      const pVal = h("span", "rss-dj-val", pHead, "0 st");
+      const pReset = h("button", "rss-dj-mini", pHead, "0 /"); pReset.type = "button";
+      const pRange = h("input", "rss-dj-slider rss-dj-pitch", pBox);
+      pRange.type = "range"; pRange.min = -12; pRange.max = 12; pRange.step = 0.5; pRange.value = this.player.pitchSemitones || 0;
+      pRange.setAttribute("aria-label", "Master Pitch Semitones");
+      pRange.addEventListener("input", () => { this.player.setPitch(+pRange.value); this._recordDjAction("pitch", +pRange.value); });
+      pRange.addEventListener("dblclick", () => { this.player.setPitch(0); this._recordDjAction("pitch", 0); });
+      pReset.addEventListener("click", () => { this.player.setPitch(0); this._recordDjAction("pitch", 0); });
+      const pScale = h("div", "rss-dj-scale", pBox);
+      h("span", null, pScale, ", -12 st"); h("span", null, pScale, "/ 0 st"); h("span", null, pScale, "+12 st .");
 
       const lBox = h("div", "rss-dj-mod", ctrl);
       const lHead = h("div", "rss-dj-mod-head", lBox);
       h("b", null, lHead, "Beat Loop");
-      const lVal = h("span", "rss-dj-val", lHead, "Off");
+      const lVal = h("span", "rss-dj-val", lHead, "Off · Z");
       const lRow = h("div", "rss-dj-btn-row", lBox);
       const loopBtns = {};
       [1, 2, 4, 8, 0].forEach((bars) => {
         const b = h("button", "rss-dj-pad-sm", lRow, bars ? `${bars}B` : "Exit");
         b.type = "button"; b.dataset.bars = bars;
-        b.addEventListener("click", () => { this.engine.ensure(); this.player.setBeatLoop(this.player.djLoopBars === bars ? 0 : bars); });
+        b.addEventListener("click", () => {
+          this.engine.ensure();
+          const nextBars = this.player.djLoopBars === bars ? 0 : bars;
+          this.player.setBeatLoop(nextBars);
+          this._recordDjAction("loop", nextBars);
+        });
         loopBtns[bars] = b;
       });
 
@@ -849,21 +1182,26 @@
         const clr = h("i", "rss-dj-cue-x", b, "\u00d7");
         clr.title = `Clear cue ${key}`;
         clr.addEventListener("click", (e) => { e.stopPropagation(); this.player.clearCue(idx); });
-        b.addEventListener("click", () => { this.engine.ensure(); this.player.triggerCue(idx); });
+        b.addEventListener("click", () => { this.engine.ensure(); this.player.triggerCue(idx); this._recordDjAction("cue", idx); });
         b.addEventListener("contextmenu", (e) => { e.preventDefault(); this.player.clearCue(idx); });
         cueBtns.push({ btn: b, sub, color: CUE_COLS[idx] });
       });
 
+      // ---- 5. Stem Strips (EVERY instrument gets its dedicated key; 'O' always reserved for Other) --
       const pads = h("div", "rss-dj-strips", deck);
       const strips = new Map();
       a.lanes.forEach((ln, idx) => {
-        const st = h("div", "rss-dj-strip", pads);
+        const st = h("div", "rss-dj-strip" + (ln.id === "other" || ln.residual ? " is-other" : ""), pads);
         st.dataset.lane = ln.id;
         st.style.setProperty("--lc", ln.color);
+        const kEntry = this.djKeyMap.byLaneId.get(ln.id);
+        const keyLabel = kEntry ? kEntry.key : (idx < 9 ? String(idx + 1) : "");
         const pad = h("button", "rss-dj-pad", st);
         pad.type = "button"; pad.dataset.djPad = ln.id;
-        pad.title = `${ln.name}: click${idx < 9 ? ` or press ${idx + 1}` : ""} to toggle (Shift to solo)`;
-        if (idx < 9) h("kbd", "rss-dj-hk", pad, String(idx + 1));
+        pad.title = `${ln.name}: click or press ${keyLabel || "pad"}${idx < 9 && keyLabel !== String(idx + 1) ? ` (or ${idx + 1})` : ""} to toggle (Shift to solo)`;
+        if (keyLabel) {
+          h("kbd", "rss-dj-hk" + (kEntry && kEntry.dedicatedOther ? " is-other-key" : ""), pad, keyLabel);
+        }
         h("b", null, pad, ln.name);
         h("small", null, pad, ln.category);
         pad.addEventListener("click", (e) => {
@@ -871,7 +1209,7 @@
           this.djTogglePad(idx, e.shiftKey);
         });
         const solo = h("button", "rss-ms rss-dj-solo", st, "S");
-        solo.type = "button"; solo.title = `Solo ${ln.name}${idx < 9 ? ` (Shift+${idx + 1})` : ""}`;
+        solo.type = "button"; solo.title = `Solo ${ln.name}${keyLabel ? ` (Shift+${keyLabel})` : ""}`;
         solo.addEventListener("click", () => { this.selectLane(ln.id); this.toggleSolo(ln.id); this.updateDjDeck(); });
         const fWrap = h("div", "rss-dj-fader-wrap", st);
         const vu = h("div", "rss-dj-vu", fWrap);
@@ -889,8 +1227,13 @@
         strips.set(ln.id, { st, pad, solo, fad, vuBar });
       });
 
-      this.djEls = { djWave, fRange, fVal, tRange, tVal, lVal, loopBtns, cueBtns, macroBtns, strips };
+      this.djEls = {
+        djWave, djHighway, styleSel, styleDesc, autoBtn, scoreEl,
+        promptBox, promptKey, promptTag, promptText, promptLyric, promptNext, promptBar,
+        fBox, fRange, fVal, tBox, tRange, tVal, klBtn, pBox, pRange, pVal, lBox, lVal, loopBtns, cBox, cueBtns, macroBtns, strips,
+      };
       this.updateDjDeck();
+      this._updateDjDemoHud(this.player ? this.player.time : 0);
     }
     updateDjDeck() {
       const d = this.djEls;
@@ -912,8 +1255,15 @@
       const r = P.rate || 1;
       if (document.activeElement !== d.tRange) d.tRange.value = r;
       const baseBpm = (this.analysis.tempo && this.analysis.tempo.bpm) || 120;
-      d.tVal.textContent = `${r.toFixed(2)}\u00d7 (${Math.round(baseBpm * r)} BPM)`;
-      d.lVal.textContent = P.djLoopBars ? `${P.djLoopBars} bar${P.djLoopBars > 1 ? "s" : ""}` : "Off";
+      d.tVal.textContent = `${r.toFixed(2)}\u00d7 \u00b7 ${Math.round(baseBpm * r)}`;
+      if (d.klBtn) {
+        d.klBtn.classList.toggle("is-on", !!P.keyLock);
+        d.klBtn.textContent = P.keyLock ? "Lock \u2713" : "Lock L";
+      }
+      const st = P.pitchSemitones || 0;
+      if (d.pRange && document.activeElement !== d.pRange) d.pRange.value = st;
+      if (d.pVal) d.pVal.textContent = st === 0 ? "0 st" : `${st > 0 ? "+" : ""}${st} st`;
+      d.lVal.textContent = P.djLoopBars ? `${P.djLoopBars} bar${P.djLoopBars > 1 ? "s" : ""}` : "Off \u00b7 Z";
       for (const [bars, b] of Object.entries(d.loopBtns)) {
         b.classList.toggle("is-on", +bars > 0 && P.djLoopBars === +bars);
       }
@@ -1141,7 +1491,14 @@
         else S.drawLane(e.cv, e.lane, Object.assign({ muted, active: id === this.laneSel, duration: dur }, o));
       }
       if (this.djMode && this.djEls) {
-        const marks = this.player.cues.map((ct, i) => ct != null ? [ct, this.djEls.cueBtns[i].color] : null).filter(Boolean);
+        this._tickDjDemo(t);
+        if (this.djEls.djHighway && this.djDemo && S.drawDjHighway) {
+          S.drawDjHighway(this.djEls.djHighway, this.djDemo, { time: t, hits: this.djHits });
+        }
+        const cueMarks = (this.djDemo && this.djDemo.cues || [])
+          .filter((c) => c.kind === "drop")
+          .map((c) => [c.t, "rgba(245,165,36,0.55)"]);
+        const marks = cueMarks.concat(this.player.cues.map((ct, i) => ct != null ? [ct, this.djEls.cueBtns[i].color] : null).filter(Boolean));
         S.drawWave(this.djEls.djWave, this.peaks, { duration: dur, time: t, selection: this.player.loop, marks });
         for (const [id, el] of this.djEls.strips) {
           const lvl = this.player.laneLevel(id);
@@ -1527,11 +1884,40 @@
         if (e.code === "Space" && this.tab !== "inst") { e.preventDefault(); this.engine.ensure(); this.player.toggle(); return; }
         if (this.tab !== "inst" && this.tab !== "create") {
           if (this.tab === "parts" && this.djMode && this.analysis) {
-            if (e.code === "Digit0") { e.preventDefault(); this.djMacro("all"); return; }
+            // Macros: 0 All Stems, X Instrumental, A Acapella, D Drums Only, N No Drums
+            const macroMap = { Digit0: "all", KeyX: "instrumental", KeyA: "acapella", KeyD: "drums", KeyN: "nodrums" };
+            if (macroMap[e.code] && !e.repeat) { e.preventDefault(); this.djMacro(macroMap[e.code]); return; }
+            // Dedicated 'O' (Other) and semantic instrument keys (never limited to 1-9!)
+            const laneEntry = this.djKeyMap && this.djKeyMap.byCode && this.djKeyMap.byCode.get(e.code);
+            if (laneEntry && !e.repeat) { e.preventDefault(); this.djTogglePad(laneEntry.idx, e.shiftKey); return; }
+            // Positional 1-9 aliases for quick strip toggling
             const dm = /^Digit([1-9])$/.exec(e.code);
-            if (dm) { e.preventDefault(); this.djTogglePad(parseInt(dm[1], 10) - 1, e.shiftKey); return; }
+            if (dm && !e.repeat) { e.preventDefault(); this.djTogglePad(parseInt(dm[1], 10) - 1, e.shiftKey); return; }
+            // DJ Filter: [ LPF down, ] HPF up, \ Flat reset (supports smooth hold-repeat!)
+            if (e.code === "BracketLeft") { e.preventDefault(); const v = clamp((this.player.filterVal || 0) - 0.08, -1, 1); this.player.setFilter(v); this._recordDjAction("filter", v); return; }
+            if (e.code === "BracketRight") { e.preventDefault(); const v = clamp((this.player.filterVal || 0) + 0.08, -1, 1); this.player.setFilter(v); this._recordDjAction("filter", v); return; }
+            if (e.code === "Backslash" && !e.repeat) { e.preventDefault(); this.player.setFilter(0); this._recordDjAction("filter", 0); return; }
+            // Tempo & Key Lock: - slower, = faster, Backspace reset, L toggle Key Lock
+            if (e.code === "Minus") { e.preventDefault(); const r = clamp(Math.round(((this.player.rate || 1) - 0.02) * 100) / 100, 0.5, 1.5); this.player.setRate(r); this._recordDjAction("tempo", r); return; }
+            if (e.code === "Equal") { e.preventDefault(); const r = clamp(Math.round(((this.player.rate || 1) + 0.02) * 100) / 100, 0.5, 1.5); this.player.setRate(r); this._recordDjAction("tempo", r); return; }
+            if (e.code === "Backspace" && !e.repeat) { e.preventDefault(); this.player.setRate(1); this._recordDjAction("tempo", 1); return; }
+            if (e.code === "KeyL" && !e.repeat) { e.preventDefault(); this.player.setKeyLock(!this.player.keyLock); this._recordDjAction("keylock", this.player.keyLock); return; }
+            // Pitch: , down 1 st, . up 1 st, / reset 0 st
+            if (e.code === "Comma") { e.preventDefault(); const st = clamp((this.player.pitchSemitones || 0) - 1, -12, 12); this.player.setPitch(st); this._recordDjAction("pitch", st); return; }
+            if (e.code === "Period") { e.preventDefault(); const st = clamp((this.player.pitchSemitones || 0) + 1, -12, 12); this.player.setPitch(st); this._recordDjAction("pitch", st); return; }
+            if (e.code === "Slash" && !e.repeat) { e.preventDefault(); this.player.setPitch(0); this._recordDjAction("pitch", 0); return; }
+            // Beat Loop cycle (Z): Off -> 4B -> 2B -> 1B -> Off
+            if (e.code === "KeyZ" && !e.repeat) {
+              e.preventDefault(); this.engine.ensure();
+              const seq = { 0: 4, 4: 2, 2: 1, 1: 0, 8: 0 };
+              const nextBars = seq[this.player.djLoopBars || 0] ?? 0;
+              this.player.setBeatLoop(nextBars); this._recordDjAction("loop", nextBars); return;
+            }
+            // Auto-DJ Demo toggle (F)
+            if (e.code === "KeyF" && !e.repeat) { e.preventDefault(); this.toggleDjAuto(); return; }
+            // Hot Cues: Q W E R
             const cq = { KeyQ: 0, KeyW: 1, KeyE: 2, KeyR: 3 }[e.code];
-            if (cq != null && !e.repeat) { e.preventDefault(); this.engine.ensure(); this.player.triggerCue(cq); return; }
+            if (cq != null && !e.repeat) { e.preventDefault(); this.engine.ensure(); this.player.triggerCue(cq); this._recordDjAction("cue", cq); return; }
           }
           if (e.code === "ArrowLeft") { this.player.seek(this.player.time - 5); e.preventDefault(); }
           if (e.code === "ArrowRight") { this.player.seek(this.player.time + 5); e.preventDefault(); }

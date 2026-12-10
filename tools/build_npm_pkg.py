@@ -51,7 +51,7 @@ def _dir_size_bytes(path):
     return total
 
 
-def stage_npm_package(out_dir=None, manifest_path=None, version_override=None):
+def stage_npm_package(out_dir=None, manifest_path=None, version_override=None, keep_all_presets=False):
     out_dir = os.path.abspath(out_dir or os.path.join(ROOT, "dist-npm"))
     manifest_path = os.path.abspath(manifest_path or os.path.join(ROOT, "npm", "open-songs.json"))
 
@@ -170,7 +170,7 @@ def stage_npm_package(out_dir=None, manifest_path=None, version_override=None):
             with open(src_preset, encoding="utf-8") as f:
                 preset = json.load(f)
 
-            if entry == "from-songs":
+            if entry == "from-songs" and not keep_all_presets:
                 src_meta = preset.get("source") or {}
                 pid = preset.get("id")
                 keep = (
@@ -181,6 +181,8 @@ def stage_npm_package(out_dir=None, manifest_path=None, version_override=None):
                 if not keep:
                     dropped_from_songs += 1
                     continue
+                kept_from_songs += 1
+            elif entry == "from-songs":
                 kept_from_songs += 1
 
             shutil.copy2(src_preset, os.path.join(dst_fam_dir, fn))
@@ -253,8 +255,18 @@ def main():
         default=None,
         help="Override package.json version in the staged dist-npm output",
     )
+    parser.add_argument(
+        "--keep-all-presets",
+        action="store_true",
+        help="Preserve all from-songs presets even for songs excluded from the manifest",
+    )
     args = parser.parse_args()
-    stage_npm_package(out_dir=args.out, manifest_path=args.manifest, version_override=args.version)
+    stage_npm_package(
+        out_dir=args.out,
+        manifest_path=args.manifest,
+        version_override=args.version,
+        keep_all_presets=args.keep_all_presets,
+    )
 
 
 if __name__ == "__main__":

@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 696" width="1200" height="696" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <radialGradient id="bg" cx="0.65" cy="0" r="1.15">
+      <stop offset="0" stop-color="#162133"/><stop offset="0.6" stop-color="#0a0d14"/>
+    </radialGradient>
+    <linearGradient id="logo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowGrey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      .title { font-size: 26px; font-weight: 800; fill: #e8edf5; letter-spacing: -0.02em; }
+      .sub { font-size: 14px; fill: #94a3b8; }
+      .panel-title { font-size: 14px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+      .card { fill: #121826; stroke: rgba(255,255,255,0.10); stroke-width: 1; }
+      .h { font-size: 14.5px; font-weight: 750; fill: #eef2f8; }
+      .t { font-size: 12.2px; fill: #b6c0d4; }
+      .f { font-size: 10.8px; fill: #7c89a1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .num { font-size: 13px; font-weight: 800; fill: #071913; }
+      .lab { font-size: 12px; font-weight: 700; fill: #34d399; }
+      .labAmber { font-size: 12px; font-weight: 700; fill: #fbbf24; }
+      .labg { font-size: 11.5px; font-weight: 600; fill: #94a3b8; }
+      .flow { stroke: #34d399; stroke-width: 2.2; fill: none; }
+      .flowAmber { stroke: #f59e0b; stroke-width: 2.2; fill: none; }
+      .back { stroke: #94a3b8; stroke-width: 1.6; fill: none; stroke-dasharray: 5 5; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="696" fill="url(#bg)"/>
+
+  <!-- title -->
+  <rect x="30" y="28" width="36" height="36" rx="10" fill="url(#logo)"/>
+  <rect x="38" y="44" width="4" height="12" rx="2" fill="#062218"/>
+  <rect x="46" y="36" width="4" height="20" rx="2" fill="#062218"/>
+  <rect x="54" y="40" width="4" height="16" rx="2" fill="#062218"/>
+  <text x="80" y="50" class="title">How RockShiny Studio works</text>
+  <text x="80" y="72" class="sub">Demucs v4 + Python DSP take songs apart once  ·  Web Audio plays stems, presets, and riffs in real time</text>
+
+  <!-- 1. Your Audio -->
+  <rect x="30" y="112" width="196" height="438" rx="16" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.10)"/>
+  <text x="48" y="142" class="panel-title" fill="#cbd5e1">Your Audio</text>
+
+  <rect x="46" y="160" width="164" height="66" rx="10" class="card"/>
+  <text x="60" y="186" class="h">Any Audio File</text>
+  <text x="60" y="206" class="t">MP3 · M4A · FLAC · WAV</text>
+
+  <rect x="46" y="238" width="164" height="66" rx="10" class="card"/>
+  <text x="60" y="264" class="h">19 Bundled Songs</text>
+  <text x="60" y="284" class="t">pre-split in studio/</text>
+
+  <rect x="46" y="316" width="164" height="66" rx="10" class="card"/>
+  <text x="60" y="342" class="h">MIDI &amp; Packs</text>
+  <text x="60" y="362" class="t">Web MIDI · .rspack.json</text>
+
+  <text x="48" y="418" class="t">Drop in the Song tab</text>
+  <text x="48" y="436" class="t">or pass to the CLI</text>
+  <text x="48" y="476" class="f">audio_io.py</text>
+  <text x="48" y="494" class="f">jobs.py · cli.py</text>
+
+  <!-- 2. Python Engine -->
+  <rect x="264" y="112" width="404" height="438" rx="18" fill="rgba(16,185,129,0.06)" stroke="#10b981" stroke-opacity="0.55"/>
+  <text x="286" y="142" class="panel-title" fill="#34d399">Python  ·  Demucs v4 &amp; DSP</text>
+
+  <g>
+    <rect x="286" y="158" width="360" height="82" rx="12" class="card"/>
+    <circle cx="311" cy="199" r="13" fill="#34d399"/><text x="311" y="204" class="num" text-anchor="middle">1</text>
+    <text x="336" y="182" class="h">Separate Stems</text>
+    <text x="336" y="202" class="t">htdemucs_ft + htdemucs_6s Wiener split</text>
+    <text x="336" y="218" class="t">exact residual other · MD5 cache (DSP fallback)</text>
+    <text x="336" y="233" class="f">stems.py · separate.py</text>
+  </g>
+  <g>
+    <rect x="286" y="254" width="360" height="82" rx="12" class="card"/>
+    <circle cx="311" cy="295" r="13" fill="#34d399"/><text x="311" y="300" class="num" text-anchor="middle">2</text>
+    <text x="336" y="278" class="h">Split Drums &amp; Transcribe</text>
+    <text x="336" y="298" class="t">onset-band masks → kick, snare, hats, perc</text>
+    <text x="336" y="314" class="t">YIN + polyphonic pitch → notes &amp; .mid</text>
+    <text x="336" y="329" class="f">decompose.py · midi_export.py</text>
+  </g>
+  <g>
+    <rect x="286" y="350" width="360" height="82" rx="12" class="card"/>
+    <circle cx="311" cy="391" r="13" fill="#34d399"/><text x="311" y="396" class="num" text-anchor="middle">3</text>
+    <text x="336" y="374" class="h">Harvest Presets &amp; Riffs</text>
+    <text x="336" y="394" class="t">cut isolated notes &amp; averaged drum hits</text>
+    <text x="336" y="410" class="t">build multi-samples + looped song riffs</text>
+    <text x="336" y="425" class="f">collect.py · riffs.py · timbre.py</text>
+  </g>
+  <g>
+    <rect x="286" y="446" width="360" height="86" rx="12" class="card"/>
+    <circle cx="311" cy="489" r="13" fill="#f59e0b"/><text x="311" y="494" class="num" text-anchor="middle">4</text>
+    <text x="336" y="470" class="h">178 Modelled Instruments</text>
+    <text x="336" y="490" class="t">12 families (velocity pianos, guitars, kits)</text>
+    <text x="336" y="506" class="t">156 standard riffs · MP3 JS packs &amp; WAV</text>
+    <text x="336" y="523" class="f">stdlib.py · stdlib_extra.py · riff_library.py</text>
+  </g>
+  <path d="M466 240 v14" class="flow" marker-end="url(#arrow)"/>
+  <path d="M466 336 v14" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- 3. Browser Studio -->
+  <rect x="778" y="112" width="392" height="438" rx="18" fill="rgba(139,92,246,0.07)" stroke="#8b5cf6" stroke-opacity="0.55"/>
+  <text x="800" y="142" class="panel-title" fill="#c4b5fd">Browser Studio  ·  Web Audio</text>
+
+  <rect x="800" y="158" width="348" height="108" rx="12" class="card"/>
+  <text x="818" y="184" class="h">Song &amp; Components</text>
+  <text x="818" y="204" class="t">waveform, loop, solo/mute 10 stem lanes</text>
+  <text x="818" y="222" class="t">original − stems = exact other (−140 dB)</text>
+  <text x="818" y="248" class="f">inst/studio/studio-song.js · studio-ui.js</text>
+
+  <rect x="800" y="280" width="348" height="108" rx="12" class="card"/>
+  <text x="818" y="306" class="h">Sampler &amp; Instruments</text>
+  <text x="818" y="326" class="t">178 modelled + song presets, Smart Controls</text>
+  <text x="818" y="344" class="t">velocity layers, keys &amp; Web MIDI (CC/pedal)</text>
+  <text x="818" y="370" class="f">inst/studio/studio-sampler.js · studio-midi.js</text>
+
+  <rect x="800" y="402" width="348" height="130" rx="12" fill="rgba(245,158,11,0.08)" stroke="#f59e0b" stroke-opacity="0.60"/>
+  <text x="818" y="428" class="h">Create  ·  Multi-Track Sequencer</text>
+  <text x="818" y="448" class="t">timeline, piano roll, drum grid &amp; metronome</text>
+  <text x="818" y="466" class="t">MIDI recording, riff drops, IndexedDB saves</text>
+  <text x="818" y="484" class="t">exports WAV mixdown &amp; Standard MIDI (.mid)</text>
+  <text x="818" y="514" class="f">inst/studio/studio-create.js · studio-core.js</text>
+
+  <!-- internal vertical links -->
+  <path d="M974 266 v14" stroke="#f59e0b" stroke-opacity="0.5" stroke-width="1.5"/>
+  <path d="M974 388 v14" stroke="#f59e0b" stroke-opacity="0.5" stroke-width="1.5"/>
+
+  <!-- arrows between columns -->
+  <path d="M226 270 H264" class="flow" marker-end="url(#arrow)"/>
+
+  <path d="M646 295 C 708 295, 718 212, 778 212" class="flow" marker-end="url(#arrow)"/>
+  <text x="724" y="276" class="lab" text-anchor="middle">stems &amp; notes</text>
+  <text x="724" y="292" class="labg" text-anchor="middle">MP3 + JSON</text>
+
+  <path d="M646 488 C 708 488, 718 338, 778 338" class="flowAmber" marker-end="url(#arrowAmber)"/>
+  <text x="724" y="462" class="labAmber" text-anchor="middle">presets &amp; riffs</text>
+  <text x="724" y="478" class="labg" text-anchor="middle">multi-samples</text>
+
+  <path d="M778 134 C 738 104, 704 104, 668 122" class="back" marker-end="url(#arrowGrey)"/>
+  <text x="724" y="96" class="labg" text-anchor="middle">upload · decompose · export MIDI</text>
+
+  <!-- 4. Delivery modes strip -->
+  <rect x="264" y="582" width="906" height="90" rx="18" fill="rgba(6,182,212,0.08)" stroke="#06b6d4" stroke-opacity="0.60"/>
+  <text x="286" y="610" class="panel-title" fill="#67e8f9">Three Delivery Modes</text>
+  <path d="M466 550 v32" class="flow" marker-end="url(#arrow)"/>
+
+  <rect x="286" y="622" width="276" height="38" rx="9" class="card"/>
+  <text x="302" y="645" class="h">Offline HTML</text>
+  <text x="414" y="645" class="f">index.html</text>
+
+  <rect x="578" y="622" width="276" height="38" rx="9" class="card"/>
+  <text x="594" y="645" class="h">Python Server</text>
+  <text x="716" y="645" class="f">./run.sh (:8765)</text>
+
+  <rect x="870" y="622" width="278" height="38" rx="9" class="card"/>
+  <text x="886" y="645" class="h">Shiny Module</text>
+  <text x="998" y="645" class="f">rockshiny_studio.shiny</text>
+</svg>

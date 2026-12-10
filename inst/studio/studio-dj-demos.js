@@ -318,31 +318,78 @@
         [27.81, "Minha mente \u00e9 m\u00f3 confus\u00e3o"],
         [29.39, "Solta a minha m\u00e3o, que eu sei que 'c\u00ea volta"],
         [31.55, "O tempo mostra nossa dire\u00e7\u00e3o"],
+        [32.82, "Se eu soubesse que era assim, eu nem vinha"],
+        [34.62, "T\u00f4 bebendo champanhe e catando latinha"],
+        [36.64, "Mas tive que perder, pra aprender dar valor"],
+        [38.58, "Pra voc\u00ea entender seu amor, mas n\u00e3o quer ser mais minha"],
         [41.54, "Ent\u00e3o diz que n\u00e3o me quer por perto"],
+        [43.38, "Mas diz olhando nos meus olhos"],
+        [45.44, "Desculpe, se eu n\u00e3o fui sincero"],
+        [47.14, "Mas a vida que eu levo, erros l\u00f3gicos"],
         [49.39, "\u00d3bvio, cada letra em rap \u00e9 um c\u00f3digo"],
+        [51.29, "S\u00f3rdido, psicografado, som s\u00f3lido"],
+        [53.05, "S\u00fabito, nunca fui de fazer som pra p\u00fablico"],
+        [54.94, "Verso, meu universo, pe\u00e7o que entenda meu mundo, mina"],
         [57.91, "A gente briga por bobeira demais"],
+        [59.43, "A gente pira, o tempo vira por bobeira demais"],
+        [61.76, "O amor \u00e9 bandeira de paz"],
+        [63.15, "Mas se n\u00e3o der, vai em paz, meto o p\u00e9"],
         [64.85, "T\u00f4 vivo e quero viver, ensinar e aprender"],
+        [66.5, "Menina, eu sigo com ou sem voc\u00ea, mas tente entender"],
+        [68.56, "Eu tentei, a vida \u00e9 curta pra chorar pela ex"],
+        [70.51, "Eu falei pra mim mesmo, enquanto eu chorava outra vez"],
         [73.19, "\u00c9, eu vou ficar, mas vou pela manh\u00e3"],
+        [75.26, "Sem me despedir, vou antes do caf\u00e9"],
         [77.18, "Que \u00e9 pra n\u00e3o te acordar, sei que n\u00e3o sou nenhum Don Juan"],
+        [78.87, "Sou todo errado, mas t\u00f4 certo que voc\u00ea me quer"],
         [81.52, "Eu vou ficar, mas vou pela manh\u00e3"],
+        [82.92, "Sem me despedir, vou antes do caf\u00e9"],
         [84.77, "Que \u00e9 pra n\u00e3o te acordar, sei que n\u00e3o sou nenhum Don Juan"],
+        [86.66, "Sou todo errado, mas t\u00f4 certo que voc\u00ea me quer"],
         [87.94, "Ei, amor"],
         [88.86, "Sei que t\u00e1 t\u00e3o dif\u00edcil n\u00e3o falar de amor"],
+        [90.91, "Porque l\u00e1 fora \u00e9 tanto \u00f3dio e rancor"],
+        [92.96, "Que eu preciso muito te falar"],
         [95.88, "Ei, amor"],
         [96.96, "Eu t\u00f4 contigo independente do ca\u00f4"],
+        [98.65, "'C\u00ea sabe que aonde voc\u00ea for, eu vou"],
+        [100.63, "E j\u00e1 passou da hora da gente se encontrar"],
         [103.94, "E se amar, nega"],
+        [105.7, "'C\u00ea sabe que contigo nada vai me abalar"],
+        [107.78, "A viagem \u00e9 longa, ent\u00e3o fa\u00e7a a mala"],
+        [109.44, "Na vibe mais positiva, no pique, manda l\u00e1"],
         [111.59, "Esse papo de que se tu n\u00e3o existisse eu te inventaria \u00e9 t\u00e3o clich\u00ea"],
+        [114.33, "Mas cai t\u00e3o bem quando se trata de voc\u00ea"],
+        [116.38, "S\u00f3 vem comigo, c\u00ea n\u00e3o vai se arrepender"],
+        [118.41, "S\u00f3 vem comigo, c\u00ea n\u00e3o vai se arrepender"],
         [120.46, "Noites em claro, tentando n\u00e3o me envolver"],
         [124.35, "Seja o que Deus quiser"],
         [128.36, "Noites em claro, tentando n\u00e3o me envolver"],
         [132.52, "Seja o que Deus quiser, deixe-me ir"],
+        [136.05, "N\u00e3o vou me despedir, porque d\u00f3i"],
+        [138.64, "N\u00e3o vou brigar pra ficar"],
         [140.02, "Quero estar contigo e sentir"],
+        [142.24, "Ser seu e s\u00f3"],
+        [144.1, "Sem ter que justificar o tempo"],
+        [145.91, "Em que eu sumi"],
         [148.12, "Seja o que Deus quiser"],
         [150.42, "Deixe-me ir"],
         [182.83, "\u00c9, eu vou ficar, mas vou pela manh\u00e3"],
+        [185.39, "Sem me despedir, vou antes do caf\u00e9"],
+        [187.18, "Que \u00e9 pra n\u00e3o te acordar, sei que n\u00e3o sou nenhum Don Juan"],
+        [189.37, "Sou todo errado, mas t\u00f4 certo que voc\u00ea me quer"],
         [191.55, "Eu vou ficar, mas vou pela manh\u00e3"],
+        [192.9, "Sem me despedir, vou antes do caf\u00e9"],
+        [195.13, "Que \u00e9 pra n\u00e3o te acordar, sei que n\u00e3o sou nenhum Don Juan"],
+        [196.34, "Sou todo errado, mas t\u00f4 certo que voc\u00ea me quer"],
         [198.26, "Ei, amor"],
+        [199.19, "Sei que t\u00e1 t\u00e3o dif\u00edcil n\u00e3o falar de amor"],
+        [200.98, "Porque l\u00e1 fora \u00e9 tanto \u00f3dio e rancor"],
+        [203.2, "Que eu preciso muito te falar"],
         [206.19, "Ei, amor"],
+        [207.26, "Eu t\u00f4 contigo independente do ca\u00f4"],
+        [208.74, "'C\u00ea sabe que aonde voc\u00ea for, eu vou"],
+        [211.19, "E j\u00e1 passou da hora da gente se encontrar"],
         [213.99, "E se amar"],
         [221.83, "Nega"],
         [229.7, "Nega"],
@@ -352,6 +399,12 @@
         [250.29, "Seja o que Deus quiser"],
         [254.44, "Noites em claro, tentando n\u00e3o me envolver"],
         [258.6, "Seja o que Deus quiser, deixe-me ir"],
+        [262.31, "N\u00e3o vou me despedir, porque d\u00f3i"],
+        [264.09, "N\u00e3o vou brigar pra ficar"],
+        [265.71, "Quero estar contigo e sentir"],
+        [267.73, "Ser seu e s\u00f3"],
+        [269.4, "Sem ter que justificar o tempo"],
+        [271.63, "Em que eu sumi"],
         [273.95, "Seja o que Deus quiser"],
         [276.11, "Deixe-me ir"],
       ],
@@ -774,6 +827,56 @@
       else break;
     }
     return line;
+  };
+
+  /** Full karaoke state (prev, current, next, next2, line progress 0..1) + optional .lrc parser. */
+  S.karaokeStateAt = function (lyrics, t) {
+    const list = lyrics || [];
+    if (!list.length) return { idx: -1, prev: "", cur: "", next: "", next2: "", progress: 0, untilFirst: 0 };
+    let idx = -1;
+    for (let i = 0; i < list.length; i++) {
+      if (list[i][0] <= t + 0.12) idx = i;
+      else break;
+    }
+    if (idx < 0) {
+      return {
+        idx: -1,
+        prev: "",
+        cur: "",
+        next: list[0] ? list[0][1] : "",
+        next2: list[1] ? list[1][1] : "",
+        progress: 0,
+        untilFirst: Math.max(0, list[0][0] - t),
+      };
+    }
+    const start = list[idx][0];
+    const end = idx + 1 < list.length ? list[idx + 1][0] : start + 4.5;
+    const span = Math.max(0.4, end - start);
+    return {
+      idx,
+      prev: idx > 0 ? list[idx - 1][1] : "",
+      cur: list[idx][1],
+      next: idx + 1 < list.length ? list[idx + 1][1] : "",
+      next2: idx + 2 < list.length ? list[idx + 2][1] : "",
+      progress: S.clamp((t - start) / span, 0, 1),
+      untilFirst: 0,
+    };
+  };
+
+  /** Parse a standard .lrc lyrics file into sorted [timeSec, text] pairs. */
+  S.parseLrc = function (text) {
+    const out = [];
+    const lines = String(text || "").split(/\r?\n/);
+    for (const raw of lines) {
+      const m = raw.match(/\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$/);
+      if (m) {
+        const sec = parseInt(m[1], 10) * 60 + parseFloat(m[2]);
+        const txt = (m[3] || "").trim();
+        if (txt) out.push([sec, txt]);
+      }
+    }
+    out.sort((a, b) => a[0] - b[0]);
+    return out;
   };
 
   // ---- DJ Cue Highway Canvas Renderer (horizontal Guitar-Hero-style DJ runway) ----------------------

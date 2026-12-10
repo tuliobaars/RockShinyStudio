@@ -68,6 +68,9 @@ def stage_npm_package(out_dir=None, manifest_path=None, version_override=None, k
 
     # 1. Core web assets and package files
     shutil.copy2(os.path.join(ROOT, "index.html"), os.path.join(out_dir, "index.html"))
+    pt_html = os.path.join(ROOT, "pt.html")
+    if os.path.isfile(pt_html):
+        shutil.copy2(pt_html, os.path.join(out_dir, "pt.html"))
     shutil.copy2(os.path.join(ROOT, "LICENSE"), os.path.join(out_dir, "LICENSE"))
     shutil.copy2(os.path.join(ROOT, ".npmrc"), os.path.join(out_dir, ".npmrc"))
     shutil.copytree(

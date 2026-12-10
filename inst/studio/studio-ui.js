@@ -236,6 +236,18 @@
       this.meter = h("div", "rss-meter", lcd);
       this.meterBar = h("i", null, this.meter);
       const act = h("div", "rss-top-actions", top);
+      const isPt = !!(S.isPt && S.isPt());
+      const karLink = h("a", "rss-btn rss-small rss-kar-link", act, isPt ? "Karaok\u00ea" : "Karaoke");
+      karLink.href = isPt
+        ? "https://tuliobaars.github.io/RockShiny/karaoke/pt.html"
+        : "https://tuliobaars.github.io/RockShiny/karaoke/";
+      karLink.target = "_blank"; karLink.rel = "noopener";
+      karLink.title = isPt ? "Abrir o RockShiny Karaok\u00ea (98 m\u00fasicas) em Portugu\u00eas" : "Open RockShiny Karaoke (98 songs)";
+      karLink.style.textDecoration = "none";
+      const langLink = h("a", "rss-btn rss-small rss-lang-link", act, isPt ? "EN" : "PT");
+      langLink.href = isPt ? "index.html" : "pt.html";
+      langLink.title = isPt ? "Switch to English" : "Abrir vers\u00e3o em Portugu\u00eas (BR)";
+      langLink.style.textDecoration = "none";
       this.tourBtn = this.btn(act, "Tutorial", "tutorial", () => this.showTab(this.tab === "tutorial" ? "song" : "tutorial"), "Open the Studio Tutorial page (and guided tour)");
       this.tourBtn.classList.add("rss-tour-btn");
       const vol = h("label", "rss-vol", act);
@@ -257,6 +269,7 @@
       this.toastEl = h("div", "rss-toast", el);
       this.toastEl.setAttribute("role", "status");
       this.tour = new Tour(this);
+      if (S.isPt && S.isPt() && S.installPtDomTranslator) S.installPtDomTranslator(el);
       this.fileInput = h("input", null, el);
       this.fileInput.type = "file"; this.fileInput.hidden = true;
       this.fileInput.accept = "audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg,.opus,.webm,.json,.mid,.midi";

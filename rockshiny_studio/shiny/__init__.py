@@ -51,7 +51,7 @@ def studio_static_assets():
 def studio_dependency():
     return HTMLDependency("rockshiny-studio", VERSION, source={"subdir": ASSETS},
                           script=[{"src": f} for f in ("studio-core.js", "studio-sampler.js", "studio-song.js", "studio-dj-demos.js",
-                                                       "studio-midi.js", "studio-create.js", "studio-ui.js", "studio-shiny.js")],
+                                                       "studio-i18n-pt.js", "studio-midi.js", "studio-create.js", "studio-ui.js", "studio-shiny.js")],
                           stylesheet=[{"href": "studio.css"}, {"href": "studio-shiny.css"}], all_files=False)
 
 

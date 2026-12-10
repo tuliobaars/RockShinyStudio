@@ -1,0 +1,63 @@
+name: Publish npm package to GitHub Packages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build, test, and pack without publishing"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish-npm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python build dependency
+        run: python -m pip install --no-cache-dir numpy
+
+      - name: Set up Node.js for GitHub Packages
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@tuliobaars"
+
+      - name: Stage npm package and rebuild catalogs
+        run: python tools/build_npm_pkg.py
+
+      - name: Run npm package test suite
+        run: node --test tests/test_npm_pkg.mjs
+
+      - name: Pack tarball and verify GitHub Packages 256 MB size limit
+        working-directory: dist-npm
+        run: |
+          TARBALL=$(npm pack --silent)
+          SIZE=$(wc -c < "$TARBALL")
+          echo "Packed $TARBALL ($SIZE bytes)"
+          if [ "$SIZE" -ge 268435456 ]; then
+            echo "Error: tarball exceeds GitHub Packages 256 MB limit ($SIZE bytes)" >&2
+            exit 1
+          fi
+          rm -f "$TARBALL"
+
+      - name: Publish @tuliobaars/rockshiny-studio to GitHub Packages
+        if: ${{ inputs.dry_run != true }}
+        working-directory: dist-npm
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

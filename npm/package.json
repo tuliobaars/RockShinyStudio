@@ -1,0 +1,54 @@
+{
+  "name": "@tuliobaars/rockshiny-studio",
+  "version": "0.5.0",
+  "description": "RockShiny Studio: browser DAW with 178 modelled instruments, 156+ riffs, and 10 pre-split multi-stem songs.",
+  "license": "MIT",
+  "author": "RockShiny authors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tuliobaars/RockShinyStudio.git"
+  },
+  "homepage": "https://github.com/tuliobaars/RockShinyStudio#readme",
+  "bugs": {
+    "url": "https://github.com/tuliobaars/RockShinyStudio/issues"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "bin": {
+    "rockshiny-studio": "./bin/rockshiny-studio.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./index.html": "./index.html",
+    "./inst/*": "./inst/*",
+    "./studio/*": "./studio/*"
+  },
+  "files": [
+    "index.html",
+    "index.js",
+    "index.d.ts",
+    "bin/",
+    "inst/studio/",
+    "studio/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "rockshiny",
+    "daw",
+    "web-audio",
+    "stems",
+    "midi",
+    "sampler",
+    "music"
+  ]
+}

@@ -14,6 +14,7 @@ studio/songs/Deixe-Me Ir (LIVA Remix) - 1Kilo.mp3
 studio/songs/Hold the Line - Toto.mp3
 studio/songs/Ludacris - Get Back.mp3
 
-# Staged npm package build & local open_songs staging copy
+# Staged npm/Pages build outputs & local open_songs staging copy
 dist-npm/
+dist-pages/
 studio/songs/open_songs/

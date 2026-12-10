@@ -2682,6 +2682,111 @@
    "kit": false
   },
   {
+   "id": "black-bass",
+   "name": "Black Bass",
+   "family": "From songs",
+   "category": "Bass",
+   "tags": [
+    "Alternative Rock",
+    "from a song"
+   ],
+   "song": "Black",
+   "zones": 4,
+   "kit": false
+  },
+  {
+   "id": "black-guitar",
+   "name": "Black Guitar",
+   "family": "From songs",
+   "category": "Pluck",
+   "tags": [
+    "Alternative Rock",
+    "from a song"
+   ],
+   "song": "Black",
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "black-kit",
+   "name": "Black Kit",
+   "family": "From songs",
+   "category": "Kick",
+   "tags": [
+    "Alternative Rock",
+    "from a song",
+    "kit"
+   ],
+   "song": "Black",
+   "zones": 0,
+   "kit": true
+  },
+  {
+   "id": "black-piano",
+   "name": "Black Piano",
+   "family": "From songs",
+   "category": "Keys",
+   "tags": [
+    "Alternative Rock",
+    "from a song"
+   ],
+   "song": "Black",
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "black-other-pad",
+   "name": "Black Strings",
+   "family": "From songs",
+   "category": "Pad",
+   "tags": [
+    "Alternative Rock",
+    "from a song"
+   ],
+   "song": "Black",
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "black-other-keys",
+   "name": "Black Synth Keys",
+   "family": "From songs",
+   "category": "Keys",
+   "tags": [
+    "Alternative Rock",
+    "from a song"
+   ],
+   "song": "Black",
+   "zones": 8,
+   "kit": false
+  },
+  {
+   "id": "black-other-lead",
+   "name": "Black Synth Lead",
+   "family": "From songs",
+   "category": "Lead",
+   "tags": [
+    "Alternative Rock",
+    "from a song"
+   ],
+   "song": "Black",
+   "zones": 5,
+   "kit": false
+  },
+  {
+   "id": "black-vocals",
+   "name": "Black Vocals",
+   "family": "From songs",
+   "category": "Voice",
+   "tags": [
+    "Alternative Rock",
+    "from a song"
+   ],
+   "song": "Black",
+   "zones": 7,
+   "kit": false
+  },
+  {
    "id": "blame-game-bass",
    "name": "Blame Game Bass",
    "family": "From songs",

@@ -172,6 +172,15 @@ window.RSStudioSongs = {
    "script": "studio/songs/cosby-sweater/song.js",
    "duration": 155.899,
    "analysis": "studio/songs/cosby-sweater/analysis.js"
+  },
+  {
+   "id": "black",
+   "title": "Black",
+   "artist": "Pearl Jam",
+   "genre": "Alternative Rock",
+   "script": "studio/songs/black/song.js",
+   "duration": 342.7,
+   "analysis": "studio/songs/black/analysis.js"
   }
  ]
 };

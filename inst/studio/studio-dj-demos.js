@@ -494,6 +494,106 @@
         { t: 214.5, kind: "unmute", lane: "vocals", badge: "VOCALS BACK!", text: "Bring Vocals (V) back for the big outro!", color: "#46c878" },
       ],
     },
+
+    "cest-beau-la-bourgeoisie-extended": {
+      id: "cest-beau-la-bourgeoisie-extended",
+      title: "C'est beau la bourgeoisie (Extended)",
+      artist: "Discobitch",
+      bpm: 128,
+      downbeat: 1.36,
+      drops: [56.0, 92.0, 158.0, 228.0],
+      breakdowns: [24.0, 64.0, 184.0, 208.0],
+      tagline: "Extended Club Mix — Long Intro, Big Breakdown & Outro · 128 BPM",
+      featured: true,
+      lyrics: [],
+      cues: [
+        { t: 4.0, end: 15.5, kind: "mute", lane: "other", badge: "MUTE OTHER", text: "Strip 'Other' (O) in the club DJ intro — pure four-on-the-floor kick!", color: "#ff7a45" },
+        { t: 16.0, end: 31.0, kind: "filter", filter: -0.55, badge: "LPF INTRO", text: "Sweep Low-Pass ([) warm over the extended club beat", color: "#2bb3a3" },
+        { t: 32.0, kind: "drop", macro: "all", filter: 0, badge: "OPEN INTRO!", text: "Snap Filter Flat (\\) + All Stems (0) as the intro builds!", color: "#f5a524" },
+        { t: 48.0, end: 55.5, kind: "filter", filter: 0.58, badge: "HPF RISE", text: "Push HPF (]) up into the vocal entrance!", color: "#2bb3a3" },
+        { t: 56.0, kind: "drop", macro: "all", filter: 0, badge: "GROOVE DROP!", text: "Filter Flat (\\) + All Stems (0) as the bass & French vocals hit!", color: "#f5a524" },
+        { t: 72.0, end: 84.0, kind: "mute", lane: "bass", badge: "KILL BASS", text: "Cut Bass (B) for 4 bars to build tension before the main kick drop!", color: "#6c7cff" },
+        { t: 84.5, end: 91.5, kind: "macro", macro: "acapella", badge: "ACAPELLA!", text: "Switch to ACAPELLA (A) right before the main club drop!", color: "#e0566b" },
+        { t: 92.0, kind: "drop", macro: "all", filter: 0, badge: "CLUB DROP #1!", text: "SLAM THE DROP! All Stems (0) + Filter Flat (\\)!", color: "#f5a524" },
+        { t: 120.0, end: 135.0, kind: "tempo", rate: 1.05, keyLock: true, badge: "KEY LOCK +5%", text: "Turn on Key Lock (L) + push Tempo (=) to 134 BPM keeping exact vocal pitch!", color: "#6c7cff" },
+        { t: 136.0, kind: "tempo", rate: 1.0, keyLock: true, badge: "TEMPO 1.0x", text: "Snap Tempo back to 128 BPM (Backspace)", color: "#6c7cff" },
+        { t: 148.0, end: 157.0, kind: "macro", macro: "drums", badge: "DRUMS ONLY", text: "Drums Only (D) club tool breakdown!", color: "#8aa0c8" },
+        { t: 158.0, kind: "drop", macro: "all", filter: 0, badge: "FULL GROOVE!", text: "Bring All Stems (0) roaring back in!", color: "#f5a524" },
+        { t: 184.0, end: 207.0, kind: "macro", macro: "nodrums", badge: "NO DRUMS", text: "Huge extended breakdown! Press No Drums (N) and let the synths float", color: "#c266d6" },
+        { t: 208.0, end: 226.5, kind: "macro", macro: "acapella", badge: "ACAPELLA!", text: "ACAPELLA (A) through the vocal climax — build maximum tension!", color: "#e0566b" },
+        { t: 221.0, end: 227.5, kind: "filter", filter: 0.68, badge: "HPF PEAK!", text: "Sweep HPF (]) all the way up — get ready for the MEGA DROP!", color: "#2bb3a3" },
+        { t: 228.0, kind: "drop", macro: "all", filter: 0, badge: "MEGA DROP!", text: "UNLEASH EVERYTHING! All Stems (0) + Filter Flat (\\)!", color: "#f5a524" },
+        { t: 264.0, end: 288.0, kind: "mute", lane: "kick", badge: "KICK TEASE", text: "Pull Kick (K) out in the extended outro tool, then bring it back!", color: "#ff7a45" },
+        { t: 288.0, kind: "unmute", lane: "kick", badge: "KICK BACK!", text: "Kick (K) back in for the DJ mix-out!", color: "#46c878" },
+        { t: 300.0, end: 318.0, kind: "filter", filter: -0.68, badge: "LPF OUTRO", text: "Sweep Low-Pass ([) smoothly down to end the extended set!", color: "#2bb3a3" },
+      ],
+    },
+
+    "get-back": {
+      id: "get-back",
+      title: "Get Back",
+      artist: "Ludacris",
+      bpm: 172,
+      downbeat: 1.21,
+      drops: [16.0, 40.0, 96.0, 144.0, 192.0, 224.0],
+      breakdowns: [8.0, 72.0, 128.0, 176.0, 248.0],
+      tagline: "Crunk Hip-Hop Acapella Stabs & Heavy Sub Drops · 172 BPM",
+      featured: true,
+      lyrics: [],
+      cues: [
+        { t: 2.0, end: 11.5, kind: "mute", lane: "other", badge: "MUTE OTHER", text: "Mute 'Other' (O) in the intro to spotlight the crunchy rock guitar & vocal hype!", color: "#ff7a45" },
+        { t: 12.0, end: 15.5, kind: "macro", macro: "acapella", badge: "ACAPELLA!", text: "Flash ACAPELLA (A) right before the beat slams in!", color: "#e0566b" },
+        { t: 16.0, kind: "drop", macro: "all", filter: 0, badge: "BEAT DROP!", text: "SLAM THE BEAT! All Stems (0) — massive kick & sub hit!", color: "#f5a524" },
+        { t: 32.0, end: 39.5, kind: "mute", lane: "kick", badge: "CUT KICK", text: "Pull the Kick (K) out for 4 bars — let Ludacris ride the bass & snare!", color: "#ff7a45" },
+        { t: 40.0, kind: "unmute", lane: "kick", badge: "KICK SLAM!", text: "Drop the Kick (K) right back in on the heavy sub bar!", color: "#46c878" },
+        { t: 60.0, end: 71.5, kind: "mute", lane: "bass", badge: "KILL BASS", text: "Cut Bass (B) to starve the room of low-end...", color: "#6c7cff" },
+        { t: 72.0, kind: "unmute", lane: "bass", badge: "SUB BACK!", text: "Bring Bass (B) roaring back in!", color: "#46c878" },
+        { t: 88.0, end: 95.5, kind: "macro", macro: "acapella", badge: "ACAPELLA!", text: "Switch to ACAPELLA (A) — raw vocal solo before the hook!", color: "#e0566b" },
+        { t: 92.5, end: 95.6, kind: "filter", filter: 0.58, badge: "HPF RISE!", text: "Sweep HPF (]) up tight!", color: "#2bb3a3" },
+        { t: 96.0, kind: "drop", macro: "all", filter: 0, badge: "DROP #2!", text: "BOOM!! All Stems (0) + Filter Flat (\\)!", color: "#f5a524" },
+        { t: 120.0, end: 135.0, kind: "macro", macro: "drums", badge: "DRUMS ONLY", text: "Drums Only (D) crunk break — pure rhythm!", color: "#8aa0c8" },
+        { t: 136.0, kind: "drop", macro: "all", filter: 0, badge: "FULL BEAT!", text: "All Stems (0) back in!", color: "#f5a524" },
+        { t: 152.0, end: 168.0, kind: "tempo", rate: 0.92, keyLock: true, badge: "KEY LOCK -8%", text: "Enable Key Lock (L) + drop Tempo (-) to 0.92x — heavier chopped feel, SAME voice pitch!", color: "#6c7cff" },
+        { t: 168.5, kind: "tempo", rate: 1.0, keyLock: true, badge: "TEMPO 1.0x", text: "Snap Tempo back to 1.00x (Backspace)!", color: "#6c7cff" },
+        { t: 184.0, end: 191.5, kind: "macro", macro: "acapella", badge: "ACAPELLA!", text: "ACAPELLA (A) buildup for the final verse explosion!", color: "#e0566b" },
+        { t: 192.0, kind: "drop", macro: "all", filter: 0, badge: "MASSIVE DROP!", text: "UNLEASH ALL STEMS (0)!!", color: "#f5a524" },
+        { t: 216.0, end: 223.5, kind: "mute", lane: "vocals", badge: "CROWD HOOK!", text: "Mute Vocals (V) — let the crowd shout 'GET BACK!'", color: "#e0566b" },
+        { t: 224.0, kind: "unmute", lane: "vocals", badge: "VOCALS IN!", text: "Bring Vocals (V) back!", color: "#46c878" },
+        { t: 248.0, end: 266.0, kind: "filter", filter: -0.62, badge: "LPF OUTRO", text: "Sweep Low-Pass ([) down over the instrumental beat outro!", color: "#2bb3a3" },
+      ],
+    },
+
+    "black": {
+      id: "black",
+      title: "Black",
+      artist: "Pearl Jam",
+      bpm: 154,
+      downbeat: 1.09,
+      drops: [24.0, 96.0, 168.0, 224.0, 272.0],
+      breakdowns: [16.0, 120.0, 212.0, 248.0],
+      tagline: "Grunge Rock Stems, Piano & Iconic Vocal Climax · 154 BPM",
+      featured: true,
+      lyrics: [],
+      cues: [
+        { t: 4.0, end: 21.5, kind: "mute", lane: "other", badge: "MUTE OTHER", text: "Mute 'Other' (O) in the intro — pure raw Pearl Jam opening guitar!", color: "#ff7a45" },
+        { t: 22.0, end: 23.8, kind: "filter", filter: 0.42, badge: "HPF LIFT", text: "Light HPF (]) right before the full band enters!", color: "#2bb3a3" },
+        { t: 24.0, kind: "drop", macro: "all", filter: 0, badge: "BAND IN!", text: "All Stems (0) + Filter Flat (\\) as vocals, bass & drums enter!", color: "#f5a524" },
+        { t: 48.0, end: 63.0, kind: "mute", lane: "kick", badge: "MUTE KICK", text: "Pull the Kick (K) out mid-verse for a floating acoustic feel", color: "#ff7a45" },
+        { t: 64.0, kind: "unmute", lane: "kick", badge: "KICK BACK!", text: "Bring Kick (K) softly back into the groove!", color: "#46c878" },
+        { t: 88.0, end: 95.5, kind: "macro", macro: "acapella", badge: "ACAPELLA!", text: "Switch to ACAPELLA (A) — spotlight Eddie Vedder's raw vocal before the piano enters!", color: "#e0566b" },
+        { t: 96.0, kind: "drop", macro: "all", filter: 0, badge: "PIANO SURGE!", text: "DROP All Stems (0) as Piano & Guitar swell together!", color: "#f5a524" },
+        { t: 120.0, end: 138.0, kind: "macro", macro: "nodrums", badge: "NO DRUMS", text: "Intimate Verse 2! Press No Drums (N) + gentle LPF ([)", color: "#c266d6" },
+        { t: 140.0, kind: "drop", macro: "all", filter: 0, badge: "FULL BAND!", text: "Bring All Stems (0) + Filter Flat (\\) back for the emotional build!", color: "#f5a524" },
+        { t: 168.0, end: 192.0, kind: "mute", lane: "other", badge: "CLEAN MIX", text: "Mute 'Other' (O) to hear crystal-clear Vocals, Guitar & Piano interplay", color: "#ff7a45" },
+        { t: 192.5, kind: "unmute", lane: "other", badge: "OTHER SWELL!", text: "Bring 'Other' (O) back in as the intensity climbs!", color: "#46c878" },
+        { t: 214.0, end: 223.5, kind: "macro", macro: "acapella", badge: "ACAPELLA!", text: "ACAPELLA (A) right into the iconic climax — feel the goosebumps!", color: "#e0566b" },
+        { t: 224.0, kind: "drop", macro: "all", filter: 0, badge: "CLIMAX DROP!", text: "UNLEASH EVERYTHING! All Stems (0) on the peak emotional chorus!", color: "#f5a524" },
+        { t: 248.0, end: 266.0, kind: "macro", macro: "instrumental", badge: "PIANO & SOLO!", text: "Instrumental (X) — spotlight the gorgeous Piano & Guitar outro solo!", color: "#6c7cff" },
+        { t: 272.0, end: 292.0, kind: "mute", lane: "vocals", badge: "CROWD SING!", text: "Mute Vocals (V) — let the crowd sing the iconic 'Doo-doo-doo...' outro!", color: "#e0566b" },
+        { t: 292.5, kind: "unmute", lane: "vocals", badge: "VOCALS IN!", text: "Bring Vocals (V) back for the finale!", color: "#46c878" },
+        { t: 310.0, end: 328.0, kind: "filter", filter: -0.62, badge: "LPF OUTRO", text: "Sweep Low-Pass ([) warmly as the track fades out", color: "#2bb3a3" },
+      ],
+    },
   };
 
   /** Attach exact key badges from djKeysFor(lanes) onto a demo's cue list. */
@@ -558,6 +658,16 @@
     const add = (c) => {
       if (c.t >= 0.5 && c.t < dur - 1.5) cues.push(c);
     };
+    const loopPhrase = (startSec, stepBars, marginBars, fn) => {
+      const step = Math.max(1.5, bar * stepBars);
+      const limit = dur - Math.max(3.5, bar * marginBars);
+      for (let t = snap(startSec); t < limit; ) {
+        fn(t);
+        const next = snap(t + step);
+        if (next <= t + 0.5) break;
+        t = next;
+      }
+    };
 
     const kick = pick("kick", "snare", "bass");
     const bass = pick("bass", "kick", "other");
@@ -586,13 +696,13 @@
         add({ t: dt, kind: "drop", macro: "all", filter: 0, badge: `RELEASE #${i + 1}!`, text: "SNAP Filter Flat (\\) + All Stems (0) — BOOM!", color: "#f5a524" });
       });
     } else if (styleId === "lpf-dive") {
-      for (let t = snap(4); t < dur - bar * 4; t = snap(t + bar * 8)) {
+      loopPhrase(4, 8, 4, (t) => {
         add({ t, end: t + bar * 3.8, kind: "filter", filter: -0.62, badge: "LPF DIVE", text: "Submerge the track in deep Low-Pass ([) — warm club bass only", color: "#2bb3a3" });
         add({ t: snap(t + bar * 4), kind: "filter", filter: 0, badge: "SURFACE!", text: "Snap back to Flat (\\) — bright highs burst back in!", color: "#f5a524" });
-      }
+      });
     } else if (styleId === "filter-pendulum") {
       let dir = -1;
-      for (let t = snap(4); t < dur - bar * 4; t = snap(t + bar * 6)) {
+      loopPhrase(4, 6, 4, (t) => {
         if (dir < 0) {
           add({ t, end: t + bar * 2.8, kind: "filter", filter: -0.58, badge: "SWING LPF", text: "Swing Low-Pass ([) deep & warm", color: "#2bb3a3" });
         } else {
@@ -600,27 +710,27 @@
         }
         add({ t: snap(t + bar * 3), kind: "filter", filter: 0, badge: "CENTER FLAT", text: "Return Filter to center Flat (\\) on the phrase change!", color: "#f5a524" });
         dir *= -1;
-      }
+      });
     } else if (styleId === "kick-tease") {
-      for (let t = snap(6); t < dur - bar * 4; t = snap(t + bar * 8)) {
+      loopPhrase(6, 8, 4, (t) => {
         add({ t, end: t + bar * 2, kind: "mute", lane: kick, badge: "KICK OUT", text: "Pull the Kick out for 2 bars — keep them guessing!", color: "#ff7a45" });
         add({ t: snap(t + bar * 2), kind: "unmute", lane: kick, badge: "KICK SLAM!", text: "Slam Kick back on the 1!", color: "#46c878" });
         add({ t: snap(t + bar * 4), end: snap(t + bar * 5.5), kind: "mute", lane: kick, badge: "FAKEOUT!", text: "Quick 1-bar Kick fakeout before the drop!", color: "#ff7a45" });
         add({ t: snap(t + bar * 6), kind: "unmute", lane: kick, badge: "DROP KICK!", text: "Unmute Kick right on the bar!", color: "#f5a524" });
-      }
+      });
     } else if (styleId === "drum-break") {
-      for (let t = snap(8); t < dur - bar * 6; t = snap(t + bar * 12)) {
+      loopPhrase(8, 12, 6, (t) => {
         add({ t, end: t + bar * 4, kind: "macro", macro: "drums", badge: "DRUMS ONLY", text: "Switch to Drums Only (D) — pure rhythm showcase!", color: "#8aa0c8" });
         add({ t: snap(t + bar * 2), end: snap(t + bar * 3.8), kind: "mute", lane: snare, badge: "CUT SNARE", text: "Mute Snare/Perc to expose the kick & hats", color: "#ff7a45" });
         add({ t: snap(t + bar * 4), kind: "drop", macro: "all", filter: 0, badge: "FULL BAND!", text: "Bring All Stems (0) slamming back in!", color: "#f5a524" });
-      }
+      });
     } else if (styleId === "other-sculptor") {
-      for (let t = snap(3); t < dur - bar * 4; t = snap(t + bar * 8)) {
+      loopPhrase(3, 8, 4, (t) => {
         add({ t, end: t + bar * 3.8, kind: "mute", lane: other, badge: "MUTE OTHER", text: "Press dedicated O key to strip the 'Other' residual layer!", color: "#ff7a45" });
         add({ t: snap(t + bar * 2), end: snap(t + bar * 3.8), kind: "filter", filter: 0.35, badge: "HPF TRIM", text: "Add light HPF (]) while 'Other' is muted", color: "#2bb3a3" });
         add({ t: snap(t + bar * 4), kind: "unmute", lane: other, badge: "OTHER SWELL!", text: "Press O to bring 'Other' swelling back in!", color: "#46c878" });
         add({ t: snap(t + bar * 4.2), kind: "filter", filter: 0, badge: "FILTER FLAT", text: "Snap Filter Flat (\\) for full width!", color: "#2bb3a3" });
-      }
+      });
     } else if (styleId === "bass-dropper") {
       drops.forEach((dt, i) => {
         add({ t: Math.max(2, dt - bar * 4), end: dt - 0.2, kind: "mute", lane: bass, badge: "KILL BASS", text: "Kill the Bass (B) for 4 bars — starve the room of sub-bass!", color: "#6c7cff" });
@@ -628,24 +738,24 @@
         add({ t: dt, kind: "drop", macro: "all", filter: 0, badge: `SUB DROP #${i + 1}!`, text: "UNLEASH THE LOW END! All Stems (0)!", color: "#f5a524" });
       });
     } else if (styleId === "crowd-singalong") {
-      for (let t = snap(12); t < dur - bar * 6; t = snap(t + bar * 10)) {
+      loopPhrase(12, 10, 6, (t) => {
         add({ t, end: t + bar * 3.8, kind: "mute", lane: vocal, badge: "CROWD SING!", text: "Mute Vocals (V) — hand the mic to the crowd for 4 bars!", color: "#e0566b" });
         add({ t: snap(t + bar * 4), kind: "unmute", lane: vocal, badge: "VOCALS IN!", text: "Punch Vocals (V) right back in on the beat!", color: "#46c878" });
-      }
+      });
     } else if (styleId === "dub-mix") {
       add({ t: snap(2), end: snap(14), kind: "macro", macro: "instrumental", badge: "DUB BASE", text: "Drop into Instrumental (X) for a classic dub foundation", color: "#2bb3a3" });
-      for (let t = snap(10); t < dur - bar * 6; t = snap(t + bar * 10)) {
+      loopPhrase(10, 10, 6, (t) => {
         add({ t, end: t + bar * 2.5, kind: "filter", filter: -0.55, badge: "DUB WASH", text: "Wash the rhythm in warm Low-Pass ([)", color: "#2bb3a3" });
         add({ t: snap(t + bar * 2.5), end: snap(t + bar * 5.5), kind: "unmute", lane: vocal, badge: "VOCAL ECHO", text: "Punch Vocals (V) in for a 3-bar dub phrase!", color: "#e0566b" });
         add({ t: snap(t + bar * 5.5), kind: "mute", lane: vocal, badge: "VOCAL OUT", text: "Cut Vocals (V) back out — keep the dub rolling", color: "#ff7a45" });
         add({ t: snap(t + bar * 6), kind: "filter", filter: 0, badge: "OPEN MIX", text: "Open Filter Flat (\\) + toggle Other (O)!", color: "#f5a524" });
-      }
+      });
     } else if (styleId === "floating-breakdown") {
-      for (let t = snap(8); t < dur - bar * 6; t = snap(t + bar * 12)) {
+      loopPhrase(8, 12, 6, (t) => {
         add({ t, end: t + bar * 5.8, kind: "macro", macro: "nodrums", badge: "NO DRUMS", text: "Press No Drums (N) — float weightlessly on harmony & vocals", color: "#c266d6" });
         add({ t: snap(t + bar * 4), end: snap(t + bar * 5.8), kind: "filter", filter: 0.45, badge: "AIRY HPF", text: "Lift HPF (]) gently into the drop", color: "#2bb3a3" });
         add({ t: snap(t + bar * 6), kind: "drop", macro: "all", filter: 0, badge: "DRUMS BACK!", text: "Slam All Stems (0) + Flat (\\)!", color: "#f5a524" });
-      }
+      });
     } else if (styleId === "keylock-ramp") {
       const steps = [
         [0.08, 1.04, "LOCK +4%", "Enable Key Lock (L) & bump Tempo (=) to 1.04x — SAME pitch!"],
@@ -719,13 +829,13 @@
       add({ t: snap(dur * 0.65), end: snap(dur * 0.76), kind: "macro", macro: "drums", badge: "STRIP BACK", text: "Strip back to Drums Only (D) for a minimalist second build", color: "#8aa0c8" });
       add({ t: snap(dur * 0.77), kind: "drop", macro: "all", filter: 0, badge: "REBUILD ALL!", text: "Bring everything back (0) for the finale!", color: "#f5a524" });
     } else if (styleId === "lead-spotlight") {
-      for (let t = snap(6); t < dur - bar * 6; t = snap(t + bar * 10)) {
+      loopPhrase(6, 10, 6, (t) => {
         add({ t, end: t + bar * 4, kind: "mute", lane: other, badge: "CLEAR OTHER", text: "Mute Other (O) to carve room for the lead instrument", color: "#ff7a45" });
         if (has("vocals")) {
           add({ t: snap(t + bar * 1), end: snap(t + bar * 4), kind: "mute", lane: "vocals", badge: "MUTE VOCALS", text: "Mute Vocals (V) — spotlight Guitar / Piano / Synth!", color: "#e0566b" });
         }
         add({ t: snap(t + bar * 4.5), kind: "drop", macro: "all", filter: 0, badge: "ALL IN!", text: "Bring Vocals & Other back in (0)!", color: "#f5a524" });
-      }
+      });
     } else if (styleId === "chaos-glitch") {
       let step = 0;
       const moves = [
@@ -741,11 +851,11 @@
         () => ({ kind: "mute", lane: bass, badge: "CUT BASS", text: "Cut Bass (B)!", color: "#6c7cff" }),
         () => ({ kind: "drop", macro: "all", filter: 0, badge: "BOOM! ALL", text: "Full drop (0)!", color: "#f5a524" }),
       ];
-      for (let t = snap(4); t < dur - bar * 2; t = snap(t + bar * 2)) {
+      loopPhrase(4, 2, 3, (t) => {
         const m = moves[step % moves.length]();
         add(Object.assign({ t, end: t + bar * 1.8 }, m));
         step++;
-      }
+      });
     } else if (styleId === "festival-mainstage") {
       drops.forEach((dt, i) => {
         add({ t: Math.max(2, dt - bar * 8), end: dt - bar * 4, kind: "macro", macro: "nodrums", badge: "HANDS UP!", text: "No Drums (N) — hands in the air for the festival breakdown!", color: "#c266d6" });

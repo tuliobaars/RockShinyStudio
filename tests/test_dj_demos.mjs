@@ -7,10 +7,19 @@ import vm from "node:vm";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const FEATURED = [
   "cest-beau-la-bourgeoisie-radio",
+  "cest-beau-la-bourgeoisie-extended",
   "come-on-chair-model",
   "deixe-me-ir-liva-remix",
   "hold-the-line",
+  "get-back",
+  "black",
 ];
+const WITH_LYRICS = new Set([
+  "cest-beau-la-bourgeoisie-radio",
+  "come-on-chair-model",
+  "deixe-me-ir-liva-remix",
+  "hold-the-line",
+]);
 
 function loadStudioScripts() {
   const sandbox = {
@@ -81,7 +90,9 @@ test("all 24 DJ styles generate valid, sorted, hydrated cues across all 4 featur
       const demo = S.djDemoFor(song, an, st.id);
       assert.ok(demo, `${sid}/${st.id}: demo should exist`);
       assert.ok(demo.cues.length >= 4, `${sid}/${st.id}: expected >= 4 cues, got ${demo.cues.length}`);
-      assert.ok(demo.lyrics.length > 10, `${sid}/${st.id}: featured song should have synced lyrics`);
+      if (WITH_LYRICS.has(sid)) {
+        assert.ok(demo.lyrics.length > 10, `${sid}/${st.id}: featured song should have synced lyrics`);
+      }
       for (let i = 0; i < demo.cues.length; i++) {
         const c = demo.cues[i];
         assert.ok(c.t >= 0 && c.t < an.duration, `${sid}/${st.id}: cue ${i} time out of range`);

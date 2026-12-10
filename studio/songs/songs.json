@@ -140,6 +140,13 @@
       "artist": "Marcapasos",
       "genre": "Deep House",
       "id": "cosby-sweater"
+    },
+    {
+      "file": "Black.mp3",
+      "title": "Black",
+      "artist": "Pearl Jam",
+      "genre": "Alternative Rock",
+      "id": "black"
     }
   ]
 }

@@ -20,10 +20,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -31,14 +31,24 @@ jobs:
         run: python -m pip install --no-cache-dir numpy
 
       - name: Set up Node.js for GitHub Packages
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: "22"
+          node-version: "24"
           registry-url: "https://npm.pkg.github.com"
           scope: "@tuliobaars"
 
       - name: Stage npm package and rebuild catalogs
-        run: python tools/build_npm_pkg.py
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          VER_FLAG=""
+          if [ -n "$RELEASE_TAG" ]; then
+            TAG_VER="${RELEASE_TAG#v}"
+            if [[ "$TAG_VER" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+              VER_FLAG="--version $TAG_VER"
+            fi
+          fi
+          python tools/build_npm_pkg.py $VER_FLAG
 
       - name: Run npm package test suite
         run: node --test tests/test_npm_pkg.mjs
@@ -58,6 +68,13 @@ jobs:
       - name: Publish @tuliobaars/rockshiny-studio to GitHub Packages
         if: ${{ inputs.dry_run != true }}
         working-directory: dist-npm
-        run: npm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PKG_NAME=$(node -p "require('./package.json').name")
+          PKG_VER=$(node -p "require('./package.json').version")
+          if EXISTING=$(npm view "${PKG_NAME}@${PKG_VER}" version 2>/dev/null) && [ "$EXISTING" = "$PKG_VER" ]; then
+            echo "Package ${PKG_NAME}@${PKG_VER} is already published on GitHub Packages — skipping publish."
+            exit 0
+          fi
+          npm publish

@@ -35,10 +35,10 @@ test("dist-npm package.json and .npmrc conform to GitHub Packages rules", () => 
   const pkg = JSON.parse(fs.readFileSync(path.join(DIST, "package.json"), "utf8"));
   assert.equal(pkg.name, "@tuliobaars/rockshiny-studio");
   assert.equal(pkg.name, pkg.name.toLowerCase());
-  assert.equal(pkg.version, "0.5.0");
+  assert.match(pkg.version, /^\d+\.\d+\.\d+/);
   assert.equal(pkg.publishConfig?.registry, "https://npm.pkg.github.com");
-  assert.equal(pkg.repository?.url, "https://github.com/tuliobaars/RockShinyStudio.git");
-  assert.equal(pkg.bin?.["rockshiny-studio"], "./bin/rockshiny-studio.js");
+  assert.equal(pkg.repository?.url, "git+https://github.com/tuliobaars/RockShinyStudio.git");
+  assert.equal(pkg.bin?.["rockshiny-studio"], "bin/rockshiny-studio.js");
 
   const npmrc = fs.readFileSync(path.join(DIST, ".npmrc"), "utf8").trim();
   assert.equal(npmrc, "@tuliobaars:registry=https://npm.pkg.github.com");
@@ -128,7 +128,8 @@ test("Node helper API and static HTTP server serve Studio cleanly", async () => 
   const require = createRequire(import.meta.url);
   const studio = require(path.join(DIST, "index.js"));
 
-  assert.equal(studio.version, "0.5.0");
+  const pkg = JSON.parse(fs.readFileSync(path.join(DIST, "package.json"), "utf8"));
+  assert.equal(studio.version, pkg.version);
   assert.ok(fs.existsSync(studio.indexHtml));
   assert.ok(fs.existsSync(studio.instDir));
   assert.ok(fs.existsSync(studio.studioDir));
@@ -166,9 +167,10 @@ test("Node helper API and static HTTP server serve Studio cleanly", async () => 
 });
 
 test("CLI supports --version and --help", () => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(DIST, "package.json"), "utf8"));
   const binPath = path.join(DIST, "bin", "rockshiny-studio.js");
   const ver = execFileSync(process.execPath, [binPath, "--version"], { encoding: "utf8" }).trim();
-  assert.equal(ver, "0.5.0");
+  assert.equal(ver, pkg.version);
 
   const help = execFileSync(process.execPath, [binPath, "--help"], { encoding: "utf8" });
   assert.match(help, /--port/);

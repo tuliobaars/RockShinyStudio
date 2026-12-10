@@ -51,7 +51,7 @@ def _dir_size_bytes(path):
     return total
 
 
-def stage_npm_package(out_dir=None, manifest_path=None):
+def stage_npm_package(out_dir=None, manifest_path=None, version_override=None):
     out_dir = os.path.abspath(out_dir or os.path.join(ROOT, "dist-npm"))
     manifest_path = os.path.abspath(manifest_path or os.path.join(ROOT, "npm", "open-songs.json"))
 
@@ -79,6 +79,14 @@ def stage_npm_package(out_dir=None, manifest_path=None):
     npm_src = os.path.join(ROOT, "npm")
     for fn in ("package.json", "index.js", "index.d.ts", "README.md"):
         shutil.copy2(os.path.join(npm_src, fn), os.path.join(out_dir, fn))
+    if version_override:
+        pkg_path = os.path.join(out_dir, "package.json")
+        with open(pkg_path, encoding="utf-8") as f:
+            pkg_data = json.load(f)
+        pkg_data["version"] = version_override
+        with open(pkg_path, "w", encoding="utf-8") as f:
+            json.dump(pkg_data, f, indent=2, ensure_ascii=False)
+            f.write("\n")
     shutil.copytree(
         os.path.join(npm_src, "bin"),
         os.path.join(out_dir, "bin"),
@@ -240,8 +248,13 @@ def main():
         default=os.path.join(ROOT, "npm", "open-songs.json"),
         help="Path to open-songs manifest JSON",
     )
+    parser.add_argument(
+        "--version",
+        default=None,
+        help="Override package.json version in the staged dist-npm output",
+    )
     args = parser.parse_args()
-    stage_npm_package(out_dir=args.out, manifest_path=args.manifest)
+    stage_npm_package(out_dir=args.out, manifest_path=args.manifest, version_override=args.version)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,6 @@
+# RockShiny Studio. Outside Python: FFmpeg (ffmpeg + ffprobe) -- songs as MP3 / M4A / FLAC / Ogg.
+numpy>=1.20
+# the Studio as a Shiny app (shiny run app.py) or a page of RockShiny
+shiny>=1.0
+# optional: faster
+scipy

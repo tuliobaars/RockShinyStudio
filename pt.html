@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- RockShiny Studio (Português - Brasil): mesma funcionalidade completa do index.html,
+     com toda a interface, Pista DJ (24 estilos), Controles Inteligentes e Criar em Português. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RockShiny Studio (Português)</title>
+  <link rel="stylesheet" href="inst/studio/studio.css?v=0.6.1">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { background: radial-gradient(ellipse at 70% -10%, #1a2035 0%, #0b0d13 55%) fixed #0b0d13; }
+    #rs-studio { height: 100vh; }
+    noscript { color: #e8eaf1; font: 15px system-ui; display: block; padding: 2rem; }
+  </style>
+  <script>window.RSStudioLang = "pt";</script>
+</head>
+<body>
+  <div id="rs-studio"></div>
+  <noscript>O RockShiny Studio precisa de JavaScript ativado.</noscript>
+  <script src="studio/presets/catalog.js?v=0.6.1"></script>
+  <script src="studio/songs/catalog.js?v=0.6.1"></script>
+  <script src="studio/riffs/catalog.js?v=0.6.1"></script>
+  <script src="inst/studio/studio-core.js?v=0.6.1"></script>
+  <script src="inst/studio/studio-sampler.js?v=0.6.1"></script>
+  <script src="inst/studio/studio-song.js?v=0.6.1"></script>
+  <script src="inst/studio/studio-dj-demos.js?v=0.6.1"></script>
+  <script src="inst/studio/studio-i18n-pt.js?v=0.6.1"></script>
+  <script src="inst/studio/studio-midi.js?v=0.6.1"></script>
+  <script src="inst/studio/studio-create.js?v=0.6.1"></script>
+  <script src="inst/studio/studio-ui.js?v=0.6.1"></script>
+  <script>RSStudio.start(document.getElementById("rs-studio"), { base: "" });</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# Virtual environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# Audio in studio/songs/: only the six Pixabay tracks listed in songs.json are tracked
+studio/songs/*.mp3
+studio/songs/*.m4a
+studio/songs/*.aac
+studio/songs/*.wav
+studio/songs/*.flac
+studio/songs/*.ogg
+!studio/songs/edyn.mp3
+!studio/songs/hyper-techno-2.mp3
+!studio/songs/happy-epic.mp3
+!studio/songs/city-bgm.mp3
+!studio/songs/miradar.mp3
+!studio/songs/haunting-echoes.mp3
+
+# Local model weights / caches
+models/
+
+# Staged npm/Pages build outputs & local open_songs staging copy
+dist-npm/
+dist-pages/
+studio/songs/open_songs/
+
+# Local archives
+*.zip

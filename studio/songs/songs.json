@@ -1,0 +1,54 @@
+{
+  "format": "rockshiny-songs/1",
+  "note": "Songs from Pixabay Music, used under the Pixabay Content License (https://pixabay.com/service/license-summary/); not covered by the MIT License. Titles and artists are read from the original Pixabay file names (uploader-title-id); genres by ear (the first four) or from their tempo and colour (the last two). The page reads a pre-split song from <id>/song.js (its MP3 in a script), else from its MP3 here.",
+  "songs": [
+    {
+      "file": "edyn.mp3",
+      "title": "Edyn",
+      "artist": "Audio Club",
+      "genre": "Club / EDM",
+      "id": "edyn",
+      "pixabay": "audio-club-edyn-audio-club-edyn-343275"
+    },
+    {
+      "file": "hyper-techno-2.mp3",
+      "title": "Hyper Techno 2",
+      "artist": "AudioClubz",
+      "genre": "Techno",
+      "id": "hyper-techno-2",
+      "pixabay": "audioclubz-audio-club-hyper-techno-2-319836"
+    },
+    {
+      "file": "happy-epic.mp3",
+      "title": "Happy Epic",
+      "artist": "AudioDollar",
+      "genre": "Epic pop",
+      "id": "happy-epic",
+      "pixabay": "audiodollar-happy-epic-362840"
+    },
+    {
+      "file": "city-bgm.mp3",
+      "title": "City BGM",
+      "artist": "kimurasukuru",
+      "genre": "City pop / BGM",
+      "id": "city-bgm",
+      "pixabay": "kimurasukuru-city-bgm-336601"
+    },
+    {
+      "file": "miradar.mp3",
+      "title": "Miradar",
+      "artist": "miradar",
+      "genre": "Downtempo",
+      "id": "miradar",
+      "pixabay": "miradar--294311"
+    },
+    {
+      "file": "haunting-echoes.mp3",
+      "title": "Haunting Echoes",
+      "artist": "u_u22nqmtaem",
+      "genre": "Dark cinematic",
+      "id": "haunting-echoes",
+      "pixabay": "u_u22nqmtaem-audio-1-haunting-echoes-311784"
+    }
+  ]
+}
